@@ -124,7 +124,7 @@ See the straw-hat joke above.
 **(b) Already suspicious.**
 > *A guy walks with a young boy into the woods. The boy turns to him and says,
 > 'Hey mister, it's getting really dark and I'm scared.' The man replies, 'How
-> do you think I feel? I have to walk back alone.'* — **3.25**
+> do you think I feel? I have to walk back alone.'* — **2.75**
 
 Rater: *"Pretty obvious twist and no initial frame."* A man taking a boy into
 the woods is ominous from the first clause. The reader arrives already holding

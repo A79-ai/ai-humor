@@ -15,8 +15,8 @@ shows a joke and a number teaches the wrong task.
 |---|---|---|
 | found / generated | 8 / 8 | found jokes are longer and better-rated. An all-found set teaches "long, therefore good" without anyone writing it down. |
 | escape hatches fired | 6 of 16 | a model that never sees `NOT_ESTABLISHED` used will never use it. **This is the most important property of the set.** |
-| length-matched, rating differs | j486 (14w, 2.75) vs j517 (13w, 2.0) | teaches that length is not the variable |
-| rating-matched, length differs | j734 (39w, 3.25) vs j745 (41w, 3.25) vs j591 (153w, 3.5) | same |
+| length-matched, rating differs | j486 (14w, 2.75) vs j517 (13w, 2.0); j734 (39w, 3.25) vs j745 (41w, 2.75) | teaches that length is not the variable |
+| rating-similar, length differs | j734 (39w, 3.25) vs j591 (153w, 3.5) | same |
 | every rating band 2.0–5.0 | yes | |
 
 **Do not add examples without checking the found/generated balance and the
@@ -235,7 +235,7 @@ reveal, just announcement."*
 
 ---
 
-### F7 — `j745` · rated 3.25 · **gate 1 fails: already suspicious**
+### F7 — `j745` · rated 2.75 · **gate 1 fails: already suspicious**
 
 > A guy walks with a young boy into the woods. The boy turns to him and says,
 > 'Hey mister, it's getting really dark and I'm scared.' The man replies, 'How

@@ -143,6 +143,12 @@ settled questions. Add new decisions as they come up.
 | j643 | 3.25 | 4.37 | 2.62 | "Man prefers X to sex" = worn template; reader follows woman's explicit priming = norm_violated not implicated |
 | j845 | 3.0 | 3.87 | 3.87 | Shallow implicated (one-step assumption) = 3.5–4.0; closer to 3.5; still slightly over human's 3.0 |
 
+### Phase 3 rating correction
+
+| ID | Old rating | New rating | Reason |
+|----|-----------|-----------|--------|
+| j745 | 3.25 | **2.75** | Gate 1 failure (already_suspicious): "a guy walks with a young boy into the woods" installs no innocent belief — the reader arrives expecting something bad, so the reveal confirms rather than corrects. Already-suspicious gate failures score 2.5–2.75 at most. 3.25 was overpredicted (assistant error pattern: four consecutive dark-setup jokes scored too high because darkness reads as payload without checking whether a belief was installed). Updated in corpus, rubric Gate 1(b) label, and kshot F7 header. |
+
 ### Convergence quality boundary (established run 7–8)
 
 **Surprising convergence** (warrants 3.0+):
