@@ -507,14 +507,24 @@ OUTPUT FORMAT REMINDER: Your entire response must be a single JSON object. Start
 # File cache
 # ---------------------------------------------------------------------------
 
-def _cache_path(joke_id: str) -> Path:
-    # Key by joke_id only — IDs are stable and unique
+_MODEL = "claude-sonnet-4-6"
+
+
+def _cache_path(joke_id: str, user_msg: str) -> Path:
+    """Cache key is a hash of (model, system_prompt, user_message).
+
+    Changing the model or any part of the prompt automatically invalidates
+    cached results — no manual cache purge needed.
+    """
+    key = hashlib.sha256(
+        f"{_MODEL}\x00{SYSTEM_PROMPT}\x00{user_msg}".encode()
+    ).hexdigest()[:16]
     safe = joke_id.replace("/", "_")
-    return CACHE_DIR / f"{safe}.json"
+    return CACHE_DIR / f"{safe}_{key}.json"
 
 
-def load_cache(joke_id: str) -> dict | None:
-    p = _cache_path(joke_id)
+def load_cache(joke_id: str, user_msg: str) -> dict | None:
+    p = _cache_path(joke_id, user_msg)
     if p.exists():
         try:
             return json.loads(p.read_text(encoding="utf-8"))
@@ -523,9 +533,9 @@ def load_cache(joke_id: str) -> dict | None:
     return None
 
 
-def save_cache(joke_id: str, result: dict) -> None:
+def save_cache(joke_id: str, user_msg: str, result: dict) -> None:
     CACHE_DIR.mkdir(exist_ok=True)
-    _cache_path(joke_id).write_text(
+    _cache_path(joke_id, user_msg).write_text(
         json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8"
     )
 
@@ -534,15 +544,17 @@ def save_cache(joke_id: str, result: dict) -> None:
 # API call
 # ---------------------------------------------------------------------------
 
-def call_api(client: anthropic.Anthropic, joke_id: str, text: str) -> dict:
-    """Call Claude, parse JSON response, cache and return result dict."""
-    cached = load_cache(joke_id)
-    if cached:
-        return cached
-
+def _single_api_call(
+    client: anthropic.Anthropic,
+    joke_id: str,
+    user_msg: str,
+    temperature: float,
+) -> dict:
+    """Make one API call and return a result dict (no caching)."""
     response = client.messages.create(
-        model="claude-sonnet-4-6",
+        model=_MODEL,
         max_tokens=1200,
+        temperature=temperature,
         system=[
             {
                 "type": "text",
@@ -550,12 +562,7 @@ def call_api(client: anthropic.Anthropic, joke_id: str, text: str) -> dict:
                 "cache_control": {"type": "ephemeral"},
             }
         ],
-        messages=[
-            {
-                "role": "user",
-                "content": f"Rate this joke. Respond with ONLY the JSON object — no prose:\n\n> {text}",
-            }
-        ],
+        messages=[{"role": "user", "content": user_msg}],
     )
 
     raw = response.content[0].text.strip()
@@ -567,13 +574,12 @@ def call_api(client: anthropic.Anthropic, joke_id: str, text: str) -> dict:
     try:
         parsed = json.loads(raw)
     except json.JSONDecodeError as e:
-        # Store error so we don't re-call; mark for manual review
         parsed = {"_parse_error": str(e), "_raw": raw}
 
     usage = response.usage
-    result = {
+    return {
         "id": joke_id,
-        "score": float(parsed.get("score", 2.5)) if "_parse_error" not in parsed else None,
+        "score": float(parsed["score"]) if "_parse_error" not in parsed and "score" in parsed else None,
         "diagnosis": parsed.get("diagnosis"),
         "_parse_error": parsed.get("_parse_error"),
         "_raw": parsed.get("_raw"),
@@ -584,7 +590,47 @@ def call_api(client: anthropic.Anthropic, joke_id: str, text: str) -> dict:
             "cache_creation_input_tokens": getattr(usage, "cache_creation_input_tokens", 0),
         },
     }
-    save_cache(joke_id, result)
+
+
+def call_api(
+    client: anthropic.Anthropic,
+    joke_id: str,
+    text: str,
+    *,
+    temperature: float = 0,
+    samples: int = 1,
+) -> dict:
+    """Call Claude, parse JSON response, cache and return result dict.
+
+    When temperature=0 and samples=1 (the defaults), the result is cached
+    keyed on hash(model, system_prompt, user_message).  Results with parse
+    errors are never cached so the next run retries them.
+
+    When temperature>0 or samples>1, caching is skipped and scores from all
+    samples are averaged into the returned dict.
+    """
+    user_msg = (
+        f"Rate this joke. Respond with ONLY the JSON object — no prose:\n\n> {text}"
+    )
+    use_cache = temperature == 0 and samples == 1
+
+    if use_cache:
+        cached = load_cache(joke_id, user_msg)
+        if cached:
+            return cached
+
+    results = [_single_api_call(client, joke_id, user_msg, temperature) for _ in range(samples)]
+
+    if samples == 1:
+        result = results[0]
+    else:
+        # Average valid scores; preserve last call's diagnosis and usage
+        valid_scores = [r["score"] for r in results if r.get("score") is not None]
+        avg_score = sum(valid_scores) / len(valid_scores) if valid_scores else None
+        result = {**results[-1], "score": avg_score, "_samples": samples}
+
+    if use_cache and result.get("_parse_error") is None:
+        save_cache(joke_id, user_msg, result)
     return result
 
 
@@ -626,6 +672,13 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=8,
                     help="Parallel API workers (default: 8). Cost note: each worker may write "
                          "to the prompt cache on first call (~$0.065 each); 8 workers adds at most ~$0.50.")
+    ap.add_argument("--temperature", type=float, default=0,
+                    help="Sampling temperature (default: 0). Values >0 disable caching.")
+    ap.add_argument("--samples", type=int, default=1,
+                    help="API calls per joke; scores are averaged (default: 1). "
+                         "Values >1 disable caching.")
+    ap.add_argument("--include-in-prompt", action="store_true",
+                    help="Include jokes flagged in_judge_prompt (excluded by default)")
     ap.add_argument("--dry-run", action="store_true",
                     help="Print what would be scored without calling the API")
     args = ap.parse_args()
@@ -637,17 +690,21 @@ def main() -> None:
         if l.strip()
     ]
 
-    excluded = [r for r in records if r.get("in_judge_prompt")]
-    to_score = [r for r in records if not r.get("in_judge_prompt")]
+    excluded = [r for r in records if r.get("in_judge_prompt") and not args.include_in_prompt]
+    to_score = [r for r in records if not r.get("in_judge_prompt") or args.include_in_prompt]
 
-    print(f"Corpus: {len(records)} total | {len(excluded)} excluded (in judge prompt) | {len(to_score)} to score")
+    if excluded:
+        print(f"Skipping {len(excluded)} in_judge_prompt records (use --include-in-prompt to override)")
+    print(f"Corpus: {len(records)} total | {len(excluded)} excluded | {len(to_score)} to score")
 
     if args.limit:
         to_score = to_score[: args.limit]
         print(f"Limited to {args.limit} jokes for this run")
 
     if args.dry_run:
-        cached = sum(1 for r in to_score if load_cache(r["id"]) is not None)
+        def _user_msg(r: dict) -> str:
+            return f"Rate this joke. Respond with ONLY the JSON object — no prose:\n\n> {r['text']}"
+        cached = sum(1 for r in to_score if load_cache(r["id"], _user_msg(r)) is not None)
         need_api = len(to_score) - cached
         est = need_api * 0.012
         print(f"  {cached} already cached, {need_api} need API calls (~${est:.2f} estimated)")
@@ -676,10 +733,16 @@ def main() -> None:
         """Returns (joke_id, score, usage, was_cached)."""
         joke_id = r["id"]
         text = r["text"]
-        cached = load_cache(joke_id)
-        if cached:
-            return joke_id, cached.get("score"), None, True
-        result = call_api(client, joke_id, text)
+        use_cache = args.temperature == 0 and args.samples == 1
+        if use_cache:
+            user_msg = (
+                f"Rate this joke. Respond with ONLY the JSON object — no prose:\n\n> {text}"
+            )
+            cached = load_cache(joke_id, user_msg)
+            if cached:
+                return joke_id, cached.get("score"), None, True
+        result = call_api(client, joke_id, text,
+                          temperature=args.temperature, samples=args.samples)
         return joke_id, result.get("score"), result.get("usage"), False
 
     def handle_result(joke_id: str, score: float | None, usage: dict | None, was_cached: bool) -> None:

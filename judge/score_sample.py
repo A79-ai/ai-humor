@@ -28,6 +28,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--api-key', default=os.environ.get('ANTHROPIC_API_KEY'))
     ap.add_argument('--workers', type=int, default=8)
+    ap.add_argument('--temperature', type=float, default=0,
+                    help='Sampling temperature (default: 0). Values >0 disable caching.')
+    ap.add_argument('--samples', type=int, default=1,
+                    help='API calls per joke; scores averaged (default: 1). Values >1 disable caching.')
+    ap.add_argument('--include-in-prompt', action='store_true',
+                    help='Include in_judge_prompt jokes (skipped by default)')
     args = ap.parse_args()
     if not args.api_key:
         print("ERROR: --api-key or ANTHROPIC_API_KEY required"); sys.exit(1)
@@ -38,7 +44,14 @@ def main():
     old_scores = {d['id']: float(d['score'])
                   for d in [json.loads(l) for l in (JUDGE_DIR / 'scores.jsonl').read_text().splitlines() if l.strip()]}
 
-    to_score = [jokes[id_] for id_ in SAMPLE_IDS if id_ in jokes]
+    all_candidates = [jokes[id_] for id_ in SAMPLE_IDS if id_ in jokes]
+    skipped = [r for r in all_candidates if r.get('in_judge_prompt') and not args.include_in_prompt]
+    to_score = [r for r in all_candidates if not r.get('in_judge_prompt') or args.include_in_prompt]
+
+    if skipped:
+        print(f"Skipping {len(skipped)} in_judge_prompt records (use --include-in-prompt to override):")
+        for r in skipped:
+            print(f"  {r['id']}  [{r['in_judge_prompt']}]")
     print(f"Scoring {len(to_score)} jokes...")
 
     results = {}
@@ -47,7 +60,8 @@ def main():
     total_cost = [0.0]
 
     def score_one(r):
-        res = jmod.call_api(client, r['id'], r['text'])
+        res = jmod.call_api(client, r['id'], r['text'],
+                            temperature=args.temperature, samples=args.samples)
         with lock:
             counter[0] += 1
             score = res.get('score')
@@ -58,7 +72,8 @@ def main():
             old = old_scores.get(r['id'], '—')
             human = r.get('rating', '—')
             old_str = f"{old:.2f}" if isinstance(old, float) else str(old)
-            print(f"[{counter[0]:3}/{len(to_score)}] {r['id']}  human={human}  old={old_str}  new={score:.2f}  ({tag})")
+            score_str = f"{score:.2f}" if score is not None else "ERROR"
+            print(f"[{counter[0]:3}/{len(to_score)}] {r['id']}  human={human}  old={old_str}  new={score_str}  ({tag})")
         return r['id'], res
 
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
@@ -104,7 +119,8 @@ def main():
         old_str = f"{old:.2f}" if old is not None else "  —  "
         delta_old = f"{old-human:+.2f}" if old is not None else "   — "
         delta_new = f"{new-human:+.2f}"
-        flag = " ✓" if old is not None and abs(new-human) < abs(old-human) else ""
+        improvement = (abs(old - human) - abs(new - human)) if old is not None else 0
+        flag = " ✓" if improvement >= 0.5 else ""
         print(f"{id_:<10} {human:>6.2f} {old_str:>6} {new:>6.2f} {delta_old:>7} {delta_new:>7}{flag}")
 
 if __name__ == '__main__':
