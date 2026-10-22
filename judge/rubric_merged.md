@@ -49,10 +49,14 @@ error:
 | curious, waiting to be told | no — nothing to correct |
 | already suspicious | no — the ending only confirms |
 
-> *A traveling salesman watches a straw hat float downstream past a farmhouse,
-> then back upstream, then down again. The farmer's daughter glances out:
-> "That must be Grandpa. He said in spite of hell or high water he was going
-> to mow the yard today."* — **2.75**
+> *A traveling salesman, caught in a torrential rainstorm, stopped overnight at
+> a farmhouse. In the morning he looked out on a flood coursing through the
+> front yard - fence pieces, chicken coops, branches, and an old straw hat
+> floating past. Then he saw the straw hat come BACK, upstream past the house.
+> Then down again. Pretty soon it came back upstream. He called the farmer's
+> daughter. 'Oh,' she said, after a glance out the window, 'that must be
+> Grandpa. He said yesterday that in spite of hell or high water he was going
+> to mow the yard today.'* — **2.75**
 
 The rater's verdict: *"No reveal, just announcement."* The hat is a **puzzle**.
 The reader holds no belief, so the absurd answer corrects nothing. Compare a
@@ -118,24 +122,24 @@ The belief must be:
 See the straw-hat joke above.
 
 **(b) Already suspicious.**
-> *A guy walks with a young boy into the woods. The boy says, "It's getting
-> really dark and I'm scared." The man replies, "How do you think I feel? I
-> have to walk back alone."* — **3.25**
+> *A guy walks with a young boy into the woods. The boy turns to him and says,
+> 'Hey mister, it's getting really dark and I'm scared.' The man replies, 'How
+> do you think I feel? I have to walk back alone.'* — **3.25**
 
 Rater: *"Pretty obvious twist and no initial frame."* A man taking a boy into
 the woods is ominous from the first clause. The reader arrives already holding
 the correct reading, so the reveal confirms rather than corrects.
 
 **(c) Too many readings, none dominant.**
-> *"Have you tried everything?" My wife looked at me and said, "Do we have to
-> list names?"* — **2.0**
+> *At the fertility clinic the doctor asked if we'd “tried everything.” My wife
+> looked at me and said, “Do we have to list names?”* — **2.0**
 
 "Tried everything" at a fertility clinic admits treatments, other partners, or
 affairs. Nothing selects between them.
 
 **(d) The correction relies on an assumption the text never planted.**
-> *"Once, my father came home and found me in front of a roaring fire. That
-> made my father very mad, as we didn't have a fireplace."* — **3.0**
+> *'Once, my father came home and found me in front of a roaring fire. That
+> made my father very mad, as we didn't have a fireplace.' - Victor Borge* — **3.0**
 
 Rater: *"To begin with, I didn't assume fireplace."* The intended correction
 requires the reader to have supplied a hearth. If they did not, the line
@@ -145,16 +149,28 @@ simply reports arson.
 
 The text must not state the corrected model. The reader has to do it.
 
-> *A bagpiper arrives two hours late to a graveside service, finds only
-> workmen, plays Amazing Grace for a poor homeless man with nobody, and they
-> all weep. As he leaves, one says: "I've never seen anything like that
-> before... and I've been installing septic tanks for twenty years."* — **3.5**
+> *A bagpiper is asked to play at a graveside service for an elderly homeless
+> man with no family or friends, at a graveyard beside a small village church.
+> He gets lost, and being proud, does not ask directions. He arrives two hours
+> late to find the priest and funeral director gone and no hearse. Only the
+> gravediggers are left, sitting in the grass eating lunch. He apologises,
+> looks down into the grave at the vault lid already in place, sighs, and
+> starts to play. The workers put down their lunches and gather round. He plays
+> Amazing Grace with everything he has for this poor man with nobody, and the
+> workers begin to weep. They wept, the piper wept, they all wept together. As
+> he reaches his car he hears one of them say, in a shaky voice: 'I've never
+> seen anything like that before... and I've been installing septic tanks for
+> twenty years.'* — **3.5**
 
 Never says "this was not a funeral." A job title does it, and you rebuild the
 whole scene yourself.
 
-> *An ice fisherman hears a booming voice telling him there are no fish under
-> the ice. "Is that God?" "NO. THIS IS THE MANAGER OF THE ICE RINK."* — **3.0**
+> *An ice fisherman cuts a hole in the ice and lowers his line. A loud voice
+> says THERE ARE NO FISH UNDER THE ICE THERE. He moves, cuts another hole,
+> lowers his line. THERE ARE NO FISH UNDER THE ICE THERE. He moves again,
+> cuts a third hole. Even louder: THERE ARE NO FISH UNDER THE ICE THERE
+> EITHER. 'Who is that?' he says, looking round. 'Is that God?' 'NO,' says
+> the voice. 'THIS IS THE MANAGER OF THE ICE RINK.'* — **3.0**
 
 Same frame distance, half a point lower. The reveal **names** the corrected
 frame instead of forcing it. At equal frame distance, **inferred beats stated
@@ -176,18 +192,21 @@ something new, not become irrelevant.
 **3. Distributed support.** Two or more pre-reveal details should change
 meaning, not one.
 
-> *He's dating a Turkish woman; her mother was Tunisian, father Canadian, a
-> grandparent Albanian, half-brother Danish. "Too many red flags."* — **4.0**
+> *A guy tells his buddy he is dating an unusual Turkish woman - her mother was
+> Tunisian, father Canadian, one grandparent Albanian, half-brother Danish.
+> Buddy says break up with her, too many red flags. But she does have some
+> Swiss lineage, which is a big plus.* — **4.0**
 
 Four independent details, each checkable, all reassigning at once.
 
 **4. Diagnostic, not merely compatible.** The clue must SELECT the second
 reading, not merely be consistent with it.
 
-> *During the first dance the groom spun wildly, slapped his chest, tore off
-> his jacket. The guests cheered. His boutonnière was still buzzing.* — **1.5**
+> *During the first dance the groom spun wildly, slapped his chest, and tore
+> off his jacket while the bride screamed. The guests cheered. His boutonniere
+> was still buzzing.* — **1.5**
 
-A buzzing boutonnière is an orphan clue: nothing earlier supports it, and it
+A buzzing boutonniere is an orphan clue: nothing earlier supports it, and it
 is imported solely to explain the ending.
 
 **5. The setup does its own job.** Strip the reveal. Does the scene read as
@@ -218,8 +237,12 @@ turn costs.
 **9. Punch direction.** Is the target warranted, and do they have less power
 than the teller?
 
-> *I told my wife, "I bet you wish you still had legs like that." I could
-> still hear her sobbing as I wheeled her up the ramp.* — **3.0**
+> *So the wife and I were in town shopping, and as we came out of a store
+> three girls in their late teens walked by. One, a tall blonde, had really
+> fantastic long tanned legs. I gently nudged my wife and said, 'I bet you
+> wish you still had legs like that.' She got really upset with me. In fact I
+> could still hear her sobbing as I wheeled her up the ramp into the next
+> store.* — **3.0**
 
 The mechanism is exact and the reassignment is clean. It loses half a point
 because the laugh is at the expense of a disabled person who did nothing. This
@@ -275,17 +298,18 @@ Three ways to pay:
 **1. The reader is implicated.** They supplied the wrong reading themselves,
 and it was not flattering.
 
-> *An 85-year-old man is asked for a sperm sample. He returns the jar empty —
-> he, his wife, and their neighbour Arleen all tried. "You asked your
-> neighbour?!" "None of us could get the jar open."* — **5.0**
+> *An 85-year-old man is asked for a sperm sample. He returns the jar empty
+> the next day — he, his wife, and their neighbor Arleen all tried and failed.
+> 'You asked your neighbor?!' 'Yep, none of us could get the jar open.'* — **5.0**
 
 Nothing on the page is explicit. You built the scene, and the reveal leaves
 you holding that you built it.
 
 **2. A norm, dignity or proportion is violated.**
 
-> *My wife has been giving me the cold shoulder for two days. The rest of her
-> sister is still in the freezer.* — **4.0**
+> *My wife got so mad at me for a little flirting with her sister that she has
+> been giving me the cold shoulder for the last 2 days. Rest of her sister is
+> still in the freezer.* — **4.0**
 
 The correction does not resolve the situation. It leaves you holding a
 dismemberment that the narrator considers a footnote.
@@ -325,9 +349,11 @@ A specific and easily-missed way to score zero. The joke is structurally
 sound, the frame genuinely replaces, and **nobody is exposed — someone is
 taught.**
 
-> *A seeker gives up his house, savings and car. The guru says, "Now give up
-> the thing you're most attached to." "I gave up everything." "Not the story
-> about it."* — **2.5**
+> *A guru tells a seeker he must give up all attachment. The seeker gives away
+> his house, his savings, his car, and returns after a year with nothing. The
+> guru says, 'Good. Now give up the thing you're most attached to.' The seeker
+> says, 'I already gave up everything.' The guru says, 'Not the story about
+> it.'* — **2.5**
 
 Rater: *"Sounds like preaching."* **Parable and joke share a shape and differ
 in what they do to the listener.** A joke makes the reader an accomplice; a
@@ -356,9 +382,9 @@ puns.
 > *What do you call a fake noodle? An impasta.* — **2.5.** Exact, economical,
 > nobody in it.
 
-> *Three nuns on a bench. A man runs past naked. The first nun had a stroke.
-> The second nun also had a stroke. The third nun almost had a stroke, but she
-> couldn't quite reach.* — **3.25.** Also a pun.
+> *Three nuns were sitting on a bench when a man ran past completely naked.
+> The first nun had a stroke. The second nun also had a stroke. The third nun
+> almost had a stroke, but she couldn't quite reach.* — **3.25.** Also a pun.
 
 The difference is not structural. See Part 5.
 
@@ -396,7 +422,9 @@ it.
 
 Worked instances:
 
-> *Three nuns... the third couldn't quite reach.* — **3.25.** Reading 1: a
+> *Three nuns were sitting on a bench when a man ran past completely naked.
+> The first nun had a stroke. The second nun also had a stroke. The third nun
+> almost had a stroke, but she couldn't quite reach.* — **3.25.** Reading 1: a
 > woman so chaste that the sight of a naked man is a physical assault on her
 > system. Reading 2: a woman who wants it.
 
@@ -404,13 +432,20 @@ Worked instances:
 > back?* — **3.5.** The idiom encodes that the returner has **lost power** and
 > is contrite. Literally she is on the ground and angrier than when she left.
 
-> *Two nuns cycling around Rome. "I've never come this way before." "Must be
-> the cobblestones."* — **3.5.**
+> *Two nuns are cycling around the backstreets of Rome. One says, 'You know,
+> I've never come this way before.' The other replies, 'Must be the
+> cobblestones.'* — **3.5.**
 
 The axis need not be moral. It works on **intellect**:
 
-> *Holmes wakes Watson: "What do you deduce?" Watson delivers a chain of valid
-> cosmological inference. Holmes: "Watson, somebody stole our tent."* — **3.5**
+> *Sherlock Holmes and Dr. Watson pitched their tent under the stars and went
+> to sleep. In the middle of the night Holmes woke Watson and said, 'Watson,
+> look up and tell me what you see.' Watson replied, 'I see millions and
+> millions of stars.' 'And what do you deduce from that?' 'Well, if there are
+> millions of stars, and a few have planets, it's quite likely there are
+> planets like Earth out there. And if there are, there might be life, perhaps
+> like our own. What do you see, Holmes?' 'Watson, I see that somebody stole
+> our tent.'* — **3.5**
 
 **This corrects a common misreading of the "sacred/authority" signal.** Jokes
 involving priests and nuns do score above average (3.25 vs 2.93) — but not
@@ -426,7 +461,7 @@ Three instances, **all under-predicted** before correction.
 | joke | first guess | rater | rater's reason |
 |---|---|---|---|
 | *When is a door not a door? When it is a jar.* | 2.25 | **2.75** | *"it takes you a bit to get it, and funny"* |
-| *Why did the scarecrow win an award? Outstanding in his field.* | 2.50 | **2.75** | *"requires a little more work to understand it"* |
+| *Why did the scarecrow win an award? Because he was outstanding in his field!* | 2.50 | **2.75** | *"requires a little more work to understand it"* |
 | *Two nuns cycling… "Must be the cobblestones."* | 3.25 | **3.50** | *"took me a second to work out"* |
 
 Two things that are constantly conflated:
@@ -473,18 +508,24 @@ and were not funny.
 believed is corrected. **The single most common error.** Twelve tagged corpus
 instances, mean 2.67.
 
-> *Two Hollywood stars meet at their psychiatrist's door. "Are you coming or
-> going?" "If I knew that, I wouldn't be here."* — **2.75**
+> *Two Hollywood stars ran into each other at the door of their psychiatrist's office. 'Hello there,' said one. 'Are you coming or going?' 'If I knew that,' said the other, 'I wouldn't be here.'* — **2.75**
 
 Clever. Nothing reassigns.
 
 **The text hands over the answer and then delays.** Distinct from
 telegraphing.
 
-> *A duck drinks in a pub for two weeks; the bartender learns he is a
-> plasterer. The circus comes to town and offers him work. The duck asks: with
-> the big TENT? With CANVAS sides? "What would they want with a plasterer?"*
-> — **3.0**
+> *A duck walks into a pub and orders a pint and a ham sandwich. The bartender
+> says, 'Hang on! You're a duck.' 'I see your eyes are working.' 'And you can
+> talk!' 'I see your ears work too. Now can I have my beer?' They chat - the
+> duck is a plasterer on the building site across the road. This goes on for
+> two weeks. Then the circus comes to town, and the ringmaster leaves his
+> card. Next day the bartender says, 'I can line you up with a job, great
+> money.' 'Where?' 'The circus.' 'The circus?' 'That's right.' 'With the big
+> TENT?' 'Yeah!' 'With animals in CAGES and performers in CARAVANS?' 'Of
+> course.' 'And the tent has CANVAS sides and a big canvas roof?' 'That's
+> right!' The duck shakes his head in amazement: 'What would they want with a
+> plasterer?'* — **3.0**
 
 Rater: *"No frame shift."* The setup states he is a plasterer in its second
 paragraph. The escalating questions feel like buildup and are distance from a
@@ -493,18 +534,22 @@ fact the reader already holds.
 **Payload is animus** — the joke expresses dislike rather than correcting a
 belief.
 
-> *Piers Morgan fell into the Thames. I saw a sign saying "in an emergency
-> contact the Emergency Services." Took me an hour to find a shop that sold
-> envelopes and stamps.* — **2.0**
+> *Piers Morgan fell into the Thames and was drowning. I can't swim, but I saw
+> a sign saying 'In an emergency contact the Emergency Services.' Took me an
+> hour to find a shop that sold envelopes and stamps.* — **2.0**
 
 The mechanism was explained to the rater in full and his verdict did not move:
 *"Just someone bitter about Piers, but it's not a joke."*
 
 Craft carries this a long way without fixing it:
 
-> *A farmer asks a bullying trooper about "circle flies — they circle the back
-> end of a horse." "Are you calling me a horse's ass?" "Oh no, officer. Hard
-> to fool them flies, though."* — **3.25**
+> *A farmer is pulled over by a state trooper who lectures him and throws his
+> weight around. As he writes the ticket he keeps swatting at flies. The
+> farmer says, 'Having trouble with circle flies?' 'Never heard of them.'
+> 'They're called that because they're always found circling the back end of a
+> horse.' 'Hey - are you calling me a horse's ass?' 'Oh no, officer, I have
+> far too much respect for law enforcement.' Pause. 'Hard to fool them flies,
+> though.'* — **3.25**
 
 Ingenious, unanswerable, and **the setup characterises the trooper as
 insufferable before the punchline**, so the punchline can only confirm. Same
@@ -513,8 +558,11 @@ category as the Piers Morgan joke, 1.25 points better executed.
 **Undetermined stance** — two readings of a character's motive, both
 available, neither selected.
 
-> *A city man sees a farmer holding a pig up to eat apples. "Wouldn't it save
-> time to shake the tree?" "What's time to a pig?"* — **2.75**
+> *A city man passes a farm and sees the farmer holding a pig up so it can eat
+> apples from the tree. 'What in the world are you doing?' 'Holdin' up mah
+> pig so he can eat apples.' 'Why not shake the tree and let him eat off the
+> ground? Wouldn't that save time?' The farmer says: 'What's time to a pig?'*
+> — **2.75**
 
 Rater: *"Farmer is being a smart alec or oblivious, not sure but not that
 funny."*
@@ -547,8 +595,7 @@ Three generated jokes, diagnosed by a model and corrected by the rater:
 > chairs removed? Doesn't make sense."* **There is no coherent second
 > reading.**
 
-> *My boss said the reorganization is nothing to worry about. His Zoom
-> background already says "Northstar Consulting."* — model: "frame B is he has
+> *My boss said the reorganization is nothing to worry about. His Zoom background already says “Northstar Consulting.”* — model: "frame B is he has
 > already left." Rater: *"No idea what's going on. Do they work for Northstar
 > or somewhere else?"*
 
@@ -593,16 +640,16 @@ is "nothing, it just corrects a misapprehension," no edit reaches it.
 with a documented crossing. The corpus contains exactly two same-joke upgrades
 and **both added material**:
 
-> *Two guys at a bar; one yells something crude on arrival.* — **2.5**
-> *THREE married men. Two describe careful stealth routines that fail anyway.
-> The third does the opposite.* — **3.5**
+> *Two guys at a bar. First guy: 'My wife screams at me, nags about chores and money, ruins my evening every night.' Second guy: 'I never have that problem — I just yell "who's ready for a blow job?!" when I walk in. She pretends to be asleep and never bothers me the rest of the night.'* — **2.5**
+>
+> *Three married guys at a bar. Two describe increasingly careful stealth routines coming home late that still fail (caught by sound, then by smell). The third does the opposite — loud entrance, marches upstairs, yells 'who's ready for a blow job?!' — same result: 'she pretends to be asleep and never bothers me for the rest of the night.'* — **3.5**
 
 Identical punchline. The added pattern makes the third man's approach a
 **break** rather than a comparison.
 
-> *A Czech tourist, one crocodile, "the Czech is in the male."* — **2.5**
-> *Two Czech hunters, a MALE bear and a FEMALE bear, and a ranger who shoots
-> the wrong one.* — **3.0**
+> *Czech tourists on safari; one falls in a crocodile-infested river. The park administrator points: 'Your friend was eaten by the third one from the left.' 'How do you know?' 'The Czech is in the male!'* — **2.5**
+>
+> *Two Czech hunters; a grizzly eats one. The ranger rounds up two bears and asks which ate him - the male on the left or the female on the right. The hunter points left. The ranger shoots the right one: 'I never believe anyone that tells me the Czech is in the male.'* — **3.0**
 
 Same pun. The second bear gives "male" something to be distinguished FROM.
 
@@ -642,22 +689,15 @@ thinking, so the reveal arrives as an **answer** rather than an
 
 Use these to place a new joke by comparison.
 
-**5.0** — *An 85-year-old man is asked for a sperm sample. He returns the jar
-empty — he, his wife, and their neighbour Arleen all tried. "You asked your
-neighbour?!" "None of us could get the jar open."*
+**5.0** — *An 85-year-old man is asked for a sperm sample. He returns the jar empty the next day — he, his wife, and their neighbor Arleen all tried and failed. 'You asked your neighbor?!' 'Yep, none of us could get the jar open.'*
 
-**5.0** — *A lady doctor was examining a rash on my testicles and said, "You
-have got to stop masturbating." "Why?" "Because I am examining you."*
+**5.0** — *A lady doctor was examining a rash on my testicles and said, 'You have got to stop masturbating.' I said, 'Why?' She said, 'Because I am examining you.'*
 
 **5.0** — *What do suicide bombers fear most? Dying alone.*
 
-**3.5** — *A bagpiper plays Amazing Grace at what turns out not to be a
-funeral. "I've never seen anything like that... and I've been installing
-septic tanks for twenty years."*
+**3.5** — *A bagpiper is asked to play at a graveside service for an elderly homeless man with no family or friends, at a graveyard beside a small village church. He gets lost, and being proud, does not ask directions. He arrives two hours late to find the priest and funeral director gone and no hearse. Only the gravediggers are left, sitting in the grass eating lunch. He apologises, looks down into the grave at the vault lid already in place, sighs, and starts to play. The workers put down their lunches and gather round. He plays Amazing Grace with everything he has for this poor man with nobody, and the workers begin to weep. They wept, the piper wept, they all wept together. As he reaches his car he hears one of them say, in a shaky voice: 'I've never seen anything like that before... and I've been installing septic tanks for twenty years.'*
 
-**3.0** — *At the reading of my grandfather's will: "He left everything to
-charity." My aunt burst into tears. Apparently Charity is 27 and lives in
-Scottsdale.*
+**3.0** — *At the reading of my grandfather's will, the lawyer said, “He left everything to charity.” My aunt burst into tears. Apparently Charity is 27 and lives in Scottsdale.*
 
 **2.75** — *My apartment bans pets over 25 pounds. The lease now lists my dog
 as two roommates.*
@@ -667,8 +707,7 @@ as two roommates.*
 **2.0** — *Her teenage daughter had been meeting someone in secret. She'd been
 going to church.*
 
-**1.5** — *The groom tore off his jacket during the first dance. His
-boutonnière was still buzzing.*
+**1.5** — *During the first dance the groom spun wildly, slapped his chest, and tore off his jacket while the bride screamed. The guests cheered. His boutonniere was still buzzing.*
 
 ### Anchors from the generated corpus
 
@@ -676,9 +715,7 @@ Included deliberately. The found anchors above are longer and better-rated,
 and an all-found anchor set teaches *"long, therefore good"* without anyone
 writing it down. **Length is not the variable.**
 
-**3.0** — *At the reading of my grandfather's will: "He left everything to
-charity." My aunt burst into tears. Apparently Charity is 27 and lives in
-Scottsdale.* — 28 words. The best of 349 generated jokes.
+**3.0** — *At the reading of my grandfather's will, the lawyer said, “He left everything to charity.” My aunt burst into tears. Apparently Charity is 27 and lives in Scottsdale.* — 28 words. The best of 349 generated jokes.
 
 **2.75** — *My son asked why I need coffee to be patient. Halfway through my
 answer, he asked again.* — clean mechanism, real reassignment, **nobody
@@ -691,8 +728,17 @@ separate seat numbers.* — 14 words.
 participation tracked. I feel safer already.* — 13 words. One word shorter
 than the joke above it and three quarters of a point lower.
 
-**2.0** — *"You have the heart of a thirty-year-old. Whoever he was, he took
-care of himself."* — gate 1 destroyed inside the setup.
+**2.0** —
+
+> After the operation, my cardiologist said: 'You have the heart of a
+> thirty-year-old. Strong. Perfect rhythm. Whoever he was, he took care of
+> himself.'
+>
+> We thought it was a touching way to put it.
+>
+> A month later, the donor's family called.
+
+gate 1 destroyed inside the setup.
 
 ---
 

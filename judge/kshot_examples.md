@@ -32,8 +32,8 @@ example," and both failures are invisible in the output.
 ### F1 — `j003` · rated 5.0
 
 > An 85-year-old man is asked for a sperm sample. He returns the jar empty the
-> next day — he, his wife, and their neighbour Arleen all tried and failed.
-> "You asked your neighbour?!" "Yep. None of us could get the jar open."
+> next day — he, his wife, and their neighbor Arleen all tried and failed.
+> 'You asked your neighbor?!' 'Yep, none of us could get the jar open.'
 
 ```json
 {"lane":"belief_correction",
@@ -60,20 +60,17 @@ cost, not the only one.
 
 ### F2 — `j018` · rated 5.0
 
-> We live near a Naval Base, and every so often the boys come down to take my
-> daughters out. Last Friday a knock came and a man said: "Good evening. My
-> name is Lance, I've come to see your daughter Nance, I'd like to take her to
-> the dance... any chance?" I said, "Nance! There's a man called Lance, who'd
-> like to take you to the dance... any chance?" She said, "I'll be right
-> down!"
+> We live near a Naval Base, you see, and every so often the boys come down to take my daughters out.
 >
-> It wasn't long till the door knocked again: "Good evening. My name is Joe,
-> I've come to see your daughter Flo, I'd like to take her to the show... do
-> you think she'll go?" I said, "Flo! There's a man called Joe, who'd like to
-> take you to the show... do you wanna go?" She said, "I'll be right down!"
+> Well, last Friday night a knock came to the door and a man said: "Good evening. My name is Lance, I've come to see your daughter Nance, I'd like to take her to the dance... any chance?"
 >
-> It wasn't very long till the door knocked again, and a man said: "Good
-> evening......... My name is Tucker........."
+> I said, "I dunno, I'll ask her!" I said, "Nance! There's a man called Lance, who'd like to take you to the dance... any chance?" She said, "I'll be right down!"
+>
+> Well, it wasn't very long till the door knocked again and a man said: "Good evening. My name is Joe, I've come to see your daughter Flo, I'd like to take her to the show... do you think she'll go?"
+>
+> I said, "I dunno, I'll ask her!" I said, "Flo! There's a man called Joe, who'd like to take you to the show... do you wanna go?" She said, "I'll be right down!"
+>
+> Well, it wasn't very long till the door knocked again, and a man said: "Good evening......... My name is Tucker........."
 
 ```json
 {"lane":"belief_correction",
@@ -102,12 +99,17 @@ what makes the reader able to complete the third.
 ### F3 — `j591` · rated 3.5 · **153 words**
 
 > A bagpiper is asked to play at a graveside service for an elderly homeless
-> man with no family or friends. He gets lost and arrives two hours late, to
-> find the priest gone, no hearse, and only the gravediggers eating lunch. He
-> apologises, looks into the grave at the vault lid, and plays Amazing Grace
-> with everything he has. The workers weep. As he reaches his car he hears one
-> say: "I've never seen anything like that before... and I've been installing
-> septic tanks for twenty years."
+> man with no family or friends, at a graveyard beside a small village church.
+> He gets lost, and being proud, does not ask directions. He arrives two hours
+> late to find the priest and funeral director gone and no hearse. Only the
+> gravediggers are left, sitting in the grass eating lunch. He apologises,
+> looks down into the grave at the vault lid already in place, sighs, and
+> starts to play. The workers put down their lunches and gather round. He plays
+> Amazing Grace with everything he has for this poor man with nobody, and the
+> workers begin to weep. They wept, the piper wept, they all wept together. As
+> he reaches his car he hears one of them say, in a shaky voice: 'I've never
+> seen anything like that before... and I've been installing septic tanks for
+> twenty years.'
 
 ```json
 {"lane":"belief_correction",
@@ -135,9 +137,12 @@ Compare F8, which is 57 words and rated 2.5.
 
 ### F4 — `j593` · rated 3.0
 
-> An ice fisherman lowers his line. A voice booms: THERE ARE NO FISH UNDER THE
-> ICE THERE. He moves twice more, same result, louder. "Who is that? Is that
-> God?" "NO. THIS IS THE MANAGER OF THE ICE RINK."
+> An ice fisherman cuts a hole in the ice and lowers his line. A loud voice
+> says THERE ARE NO FISH UNDER THE ICE THERE. He moves, cuts another hole,
+> lowers his line. THERE ARE NO FISH UNDER THE ICE THERE. He moves again,
+> cuts a third hole. Even louder: THERE ARE NO FISH UNDER THE ICE THERE
+> EITHER. 'Who is that?' he says, looking round. 'Is that God?' 'NO,' says
+> the voice. 'THIS IS THE MANAGER OF THE ICE RINK.'
 
 ```json
 {"lane":"belief_correction",
@@ -197,10 +202,14 @@ captures it.
 
 ### F6 — `j715` · rated 2.75 · **gate 1 fails: no belief installed**
 
-> A salesman watches a straw hat float downstream past a farmhouse, then back
-> upstream, then down again. The farmer's daughter glances out: "That must be
-> Grandpa. He said in spite of hell or high water he was going to mow the yard
-> today."
+> A traveling salesman, caught in a torrential rainstorm, stopped overnight at
+> a farmhouse. In the morning he looked out on a flood coursing through the
+> front yard - fence pieces, chicken coops, branches, and an old straw hat
+> floating past. Then he saw the straw hat come BACK, upstream past the house.
+> Then down again. Pretty soon it came back upstream. He called the farmer's
+> daughter. 'Oh,' she said, after a glance out the window, 'that must be
+> Grandpa. He said yesterday that in spite of hell or high water he was going
+> to mow the yard today.'
 
 ```json
 {"lane":"belief_correction",
@@ -228,9 +237,9 @@ reveal, just announcement."*
 
 ### F7 — `j745` · rated 3.25 · **gate 1 fails: already suspicious**
 
-> A guy walks with a young boy into the woods. The boy says, "It's getting
-> really dark and I'm scared." The man replies, "How do you think I feel? I
-> have to walk back alone."
+> A guy walks with a young boy into the woods. The boy turns to him and says,
+> 'Hey mister, it's getting really dark and I'm scared.' The man replies, 'How
+> do you think I feel? I have to walk back alone.'
 
 ```json
 {"lane":"belief_correction",
@@ -256,9 +265,11 @@ initial frame."* A joke can have real charge and still fail gate 1.
 
 ### F8 — `j655` · rated 2.5 · **the parable failure**
 
-> A guru tells a seeker to give up all attachment. He gives away his house,
-> savings and car and returns with nothing. "Now give up the thing you're most
-> attached to." "I gave up everything." "Not the story about it."
+> A guru tells a seeker he must give up all attachment. The seeker gives away
+> his house, his savings, his car, and returns after a year with nothing. The
+> guru says, 'Good. Now give up the thing you're most attached to.' The seeker
+> says, 'I already gave up everything.' The guru says, 'Not the story about
+> it.'
 
 ```json
 {"lane":"belief_correction",
@@ -323,8 +334,8 @@ person* changes, not just a phrase.
 ### G2 — `j083` · rated 3.0
 
 > After six months of couples therapy, Daniel got down on one knee. His wife
-> burst into tears. The therapist sighed, "For the last time, Daniel, I'm
-> married."
+> burst into tears. The therapist sighed, 'For the last time, Daniel, I'm
+> married.'
 
 ```json
 {"lane":"belief_correction",
@@ -462,9 +473,13 @@ else? Why did the person think he was leaving?"*
 
 ### G7 — `j571` · rated 2.0 · **gate 1 destroyed inside the setup**
 
-> After the operation, my cardiologist said: "You have the heart of a
+> After the operation, my cardiologist said: 'You have the heart of a
 > thirty-year-old. Strong. Perfect rhythm. Whoever he was, he took care of
-> himself."
+> himself.'
+>
+> We thought it was a touching way to put it.
+>
+> A month later, the donor's family called.
 
 ```json
 {"lane":"belief_correction",

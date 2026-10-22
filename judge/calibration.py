@@ -263,14 +263,24 @@ def report(corpus: Corpus, scores: dict[str, float] | None) -> None:
 
     print("  BASELINES — these are what the judge must beat")
     print("  " + "-" * 70)
+    print("  NOTE: word count is NOT a valid baseline for found jokes (survivor bias:")
+    print("  unfunny long jokes don't get retold, so length correlates with quality")
+    print("  in the found corpus by selection, not causation). Found baseline = random.")
     for name, fn in BASELINES.items():
-        for pool, plabel, ths in ((found, "found", (3.0, 3.25)),
-                                  (gen, "generated", (2.5, 2.75))):
+        # Word count baseline only valid for generated jokes (no survivor selection)
+        for pool, plabel, ths in ((gen, "generated", (2.5, 2.75)),):
             for t in ths:
                 lab = [r["rating"] >= t for r in pool]
                 a = auc([fn(r) for r in pool], lab)
                 if a is not None:
                     print(f"    {name:<24} {plabel:<10} AUC@{t:<5} {a:.3f}")
+    # Random baseline for found jokes (the only fair comparison)
+    rng_fn = make_random(0)
+    for t in (3.0, 3.25):
+        lab = [r["rating"] >= t for r in found]
+        a = auc([rng_fn(r) for r in found], lab)
+        if a is not None:
+            print(f"    {'random':<24} {'found':<10} AUC@{t:<5} {a:.3f}  (word count invalid — survivor bias)")
     allr = found + gen
     plab = [not r.get("is_generated") for r in allr]
     print(f"    {'word count':<24} {'PROVENANCE DETECTOR':<10} {auc([b_wordcount(r) for r in allr], plab):.3f}")
@@ -305,14 +315,15 @@ def report(corpus: Corpus, scores: dict[str, float] | None) -> None:
 
     print("  FOUND JOKES (calibration material, not the target)")
     print("  " + "-" * 70)
-    for c in evaluate(found, sc, (3.0, 3.25, 3.5), "found", b_wordcount):
+    print("  (baseline = random; word count invalid due to survivor bias)")
+    for c in evaluate(found, sc, (3.0, 3.25, 3.5), "found", make_random(0)):
         print(c.line())
     print()
 
     print("  CONTAMINATION CHECKS")
     print("  " + "-" * 70)
     clean = [r for r in found if corpus.tier(r) in ("A", "B")]
-    for c in evaluate(clean, sc, (3.0,), "found tier A+B only", b_wordcount):
+    for c in evaluate(clean, sc, (3.0,), "found tier A+B only", make_random(0)):
         print(c.line())
     print(provenance_probe(found, gen, sc).line())
     print()

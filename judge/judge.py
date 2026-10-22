@@ -63,19 +63,27 @@ NOTE ON INSTITUTIONAL IRONY: a joke where an institution makes a SPECIFIC claim 
   Classify as `wry_observation` only when NO specific claim or belief is set up to be overturned — just general editorializing or sardonic mood.
 
 MISCLASSIFICATION TRAP — these look like wry observations but are `joke`:
-- "I like escalators because they can never break — they only become stairs." → `joke`. Belief: escalators can malfunction and become useless. Correction: they become stairs, which are still functional. A specific belief about failure is overturned.
+- "I like escalators because they can never break - they only become stairs." → `joke`. Belief: escalators can malfunction and become useless. Correction: they become stairs, which are still functional. A specific belief about failure is overturned.
 - "The school announced a 100% graduation rate. In May, the Alternative Learning Center welcomed seventeen new seniors." → `joke`. Specific institutional claim (100% graduation) overturned by a specific contradicting fact (students redirected, not graduated).
-- "The hiring manager said they hire for culture fit. I asked what that meant. He looked around the room and said, 'You can kind of see it.'" → `joke`. Belief that "culture fit" has a principled definition; corrected by the manager revealing it's just pattern-matching to incumbents.
+- "The hiring manager said they hire for “culture fit.” I asked what that meant. He looked around the room and said, “You can kind of see it.”" → `joke`. Belief that "culture fit" has a principled definition; corrected by the manager revealing it's just pattern-matching to incumbents.
 
 TRUE wry_observation (no specific belief to overturn):
 - "Two young fish pass an older fish who asks 'How's the water?' One fish later asks, 'What the hell is water?'" → philosophical observation about awareness, no setup belief corrected.
 - General cynicism about institutions without a specific claim being set up and overturned.
+- Circular-logic / self-referential humor: "Two Jews meet in a railway carriage at a station in Galicia. 'Where are you going?' 'To Cracow.' 'What a liar you are! If you say you're going to Cracow, you want me to believe you're going to Lemberg. But I know that in fact you're going to Cracow. So why are you lying to me?'" — the humor is in the META-LOGIC of paranoid interpretation, not in a clear first-frame belief corrected by a punchline. The reader is never given a moment of innocent first-frame confidence that is then overturned. Even if one can articulate an intellectual insight ("paranoid systems are unfalsifiable"), if the structure does NOT provide a clean first-frame → second-frame belief flip, it is `wry_observation`. Score 2.5–3.0 at most, even when intellectually clever.
+
+LABEL-ACTIVATION CONCEIT — these look like wry observations but are convergence jokes:
+- "I got a king-sized bed. I don't know any kings, but if one came over, I guess he'd be comfortable." → `joke` (convergence/conceit lane). "King-sized" is a commercial label that activates its literal meaning — a bed sized for an actual king. The narrator then plays out the literal reading. Classify as convergence (label-activation conceit), NOT wry_observation. The setup installs the conventional meaning of "king-sized" (just a large bed); the punchline activates the literal meaning and holds it there. Score 2.5–2.75 (clean single-hop activation, no deeper cost).
+
+OPTIMIST/PESSIMIST TRAP — knowing a character's disposition does NOT tell you their specific interpretation of the situation. "Psychologists put a pessimist boy in a room full of toys and an optimist boy in a room full of manure. The pessimist cries - everything will break. The optimist is digging happily: 'With all this manure, there's got to be a pony in here somewhere!'" → `joke`. The label "optimist" tells you his attitude but NOT that he reads manure as EVIDENCE of a pony. The belief being corrected: manure is an obstacle even to optimists. The correction: he reads it as a clue. That specific reframing is a genuine belief correction, not a wry observation. Do not fail gate 1 merely because a character's disposition is named.
 
 **`comic_register = dark_fiction` → score CAPS at 2.0, regardless of mechanism quality.**
 
 Automatic dark_fiction flags — if BOTH of these are true:
 1. Setup is written in a tender/emotional register (devotion, long relationships, care, loyalty)
 2. Reveal is genuinely disturbing or morally heavy (crime, betrayal, death caused by the beloved figure)
+
+CRITICAL: dark_fiction requires a TENDER/EMOTIONAL setup. A setup that is comic or absurd from line one CANNOT be dark_fiction, regardless of the subject matter (surgery, death, crime). Dark subject ≠ dark register. A joke built on an absurd comic premise (e.g., ethnic comedy, medical absurdity played for laughs, cartoon logic) is NOT dark_fiction even if it involves bodily harm or death. The register must be tender/emotional in the SETUP — not comic, not satirical, not absurdist.
 
 Examples:
 - "My aunt held the family together after he died... Her lawyer later argued she caused it." → dark_fiction
@@ -191,11 +199,32 @@ gate2_inferred = false if ANY of these appear:
   - The punchline NAMES the mechanism explicitly ("it was paintball", "it turned out to be X") — naming ≠ inferring
 The reader must rebuild the frame THEMSELVES from a dropped fact, not be handed an explanation.
 CORRECT (gate2=true): "I've been installing septic tanks for twenty years." — job title, reader infers the rest.
+CORRECT (gate2=true) — full joke:
+  "A taxi passenger tapped the driver on the shoulder to ask him a question. The driver screamed, lost control of the car, nearly hit a bus, went up on the footpath, and stopped inches from a shop window. Then the driver said, 'Look, mate, don't ever do that again. You scared the living daylights out of me!' The passenger apologized and said, 'I didn't realize that a little tap would scare you so much.' The driver replied, 'Sorry, it's not really your fault. Today is my first day as a cab driver - I've been driving a funeral van for the last 25 years.'"
+  "I've been driving a funeral van for the last 25 years" is the correcting occupational fact; the reader reconstructs WHY from it (25 years of perfectly still, silent passengers → extreme startle reflex from a shoulder tap). The reasoning is inferred, not stated. Gate 2 passes even though the sentence sounds like an explanation — the TEST is whether the reader must reconstruct the mechanism themselves.
+CORRECT (gate2=true) — full joke:
+  "An elderly couple are having their anniversary dinner at a tavern, and they get to reminiscing about a passionate encounter they had behind the fence out back, fifty years earlier. They decide to go and revisit the spot, for old time's sake.\n\nA police officer at a nearby table overhears them, and decides to follow at a discreet distance and watch.\n\nLeaning on their walking sticks, the couple make their way slowly to the fence. And then suddenly they erupt into the most frantic and energetic activity the officer has ever witnessed - jumping and shaking and thrashing about for a full ten minutes, before they both collapse on the ground, completely out of breath.\n\nAstonished at what looked like incredible vigour for their age, the officer walks over as they are recovering and says, "That was amazing! What's your secret for staying so lively after all these years?"\n\nThe old man gasps: "Son... fifty years ago, that fence wasn't electric.""
+  Gate 1 belief: the couple had vigorous passionate sex. Gate 2: "that fence wasn't electric" — one physical fact; reader infers TWO things themselves: (a) the original encounter was genuine passion, (b) the current thrashing is electrocution. Neither stated. CONTRAST: "it was a paintball shell" → gate2 FAILS (names the object directly).
 WRONG (gate2=false): "He explains he broke it because he'd locked his keys inside." — narrated reason.
 WRONG (gate2=false): "Grandma peeled a blue paintball shell off his hearing aid." — names the mechanism directly.
 WRONG (gate2=false): "Believe me — I tried." — directly states the narrator's intent. Nothing is inferred.
 WRONG (gate2=false): "Mom did that." — directly names who did it. The correction is handed to the reader, not reconstructed.
 WRONG (gate2=false): "We haven't spoken since the sentencing." — the word "sentencing" names the criminal outcome directly.
+
+CRITICAL GATE 2 DISTINCTION — naming the CORRECTING FACT passes; explaining the MECHANISM fails:
+  The correcting fact is the single piece of information that triggers the frame shift. The mechanism is the reasoning chain that connects it to the joke's setup. Gate 2 only requires the reader to supply the mechanism — not the fact itself.
+
+CORRECT (gate2=true) — full joke:
+  "A 10-year-old girl asks her mum, \"Mummy, how was I born?\"\n\nThe mother smiled and replied: \"Once upon a time, your daddy and I decided to plant a wonderful little seed. Daddy put it in the earth, and I took care of it every single day. After a while, the seed started to grow more and more leaves, and in a few months it turned into a beautiful healthy plant.\n\nSo we took the plant, dried it, rolled it up, smoked it, and got so high that we forgot to wear a condom.\""
+  "Forgot to wear a condom" is the correcting FACT — one dropped piece of information the reader uses to reconstruct the true story (the plant was cannabis; they were stoned; conception was accidental). The mechanism (drug-induced impairment → unplanned pregnancy) is NOT stated — reader must infer it from the one fact. Gate 2 passes.
+
+CORRECT (gate2=true) — full joke:
+  "As the hedge fund manager gets out of his brand-new Porsche, a truck races by, taking off the door. 'My Porsche! My beautiful silver Porsche is ruined!' A police officer shakes his head. 'You're so focused on your possessions that you didn't even realize your left arm was torn off.' The manager looks down in horror. 'Oh, no! My Rolex!'"
+  "My Rolex!" names the object but NOT the reasoning — reader must infer: (a) the Rolex was on the arm that was torn off, (b) the manager cares about the watch more than the arm, (c) this reveals pathological materialism. None of that is stated. Gate 2 passes. CONTRAST (gate2 FAILS): "I'm devastated not about my arm but about my Rolex, which was attached to it" — mechanism stated.
+
+CORRECT (gate2=true) — full joke:
+  "A wife repeatedly tells her husband she dreamt of diamond jewellery — necklace, earrings, tennis bracelet, ring — and each time he says she'll find out what the dream means on her birthday. On the day, he gives her a book: How to Interpret Your Dreams."
+  "How to Interpret Your Dreams" is the correcting FACT (the actual gift). Reader infers: he never intended jewellery, he's redirecting her to find her own meaning, the gift is deliberately cruel. None of that is stated. Gate 2 passes. The book title is not an explanation — it is the one recontextualizing fact from which the reader builds the irony themselves.
 
 Literary vignettes (multi-sentence setups with a dark final line) are especially prone to gate2=false.
 The dark final line feels like a twist but often just STATES the dark fact rather than implying it.
@@ -237,6 +266,23 @@ exactly the same length. Before writing the score, ask: "What specifically makes
 0.04 worse than a 2.75 joke — not 0.00 worse, not 0.10 worse, but specifically 0.04?" If you
 cannot answer that question, you are rounding.
 
+## SETUP LENGTH AND TENSION
+
+A long setup is NOT penalized or rewarded simply for being long. What matters is what it DOES.
+
+**Long setup that EARNS the punchline** — gets a bonus:
+The setup builds the reader's investment in the first frame: each sentence makes the reader MORE confident in their false belief, MORE committed to the expected outcome, or MORE tense about what will happen. When the punchline arrives, the deeper investment makes the correction land harder. The "farther you fall, the harder you land."
+- An elderly couple walking to a fence while leaning on walking sticks, described in detail → the SLOWNESS and fragility of the walk makes the "ten minutes of frantic jumping" more shocking.
+- A funeral van driver story that describes the extreme reaction in vivid, escalating detail → the vividness of the reaction makes the explanation more satisfying.
+Score in the UPPER HALF of whatever band applies. The tension-building earns it.
+
+**Long setup that is FLAT** — no bonus, score on mechanism alone:
+If the extra length just provides more context without building tension or investment — narration that doesn't escalate, descriptive padding, or stage-setting that doesn't increase the reader's commitment — the length adds nothing. Score as if the setup were shorter: on mechanism and punchline quality alone.
+- A long multi-sentence explanation of who all the characters are before the joke starts = flat.
+- A setup that says the same thing three times in slightly different words = flat.
+
+**Punchline quality matters independently**: a long tension-building setup with a WEAK punchline is worse than a short flat setup with a weak punchline — the tension created anticipation that wasn't paid off, which actively disappoints. Note `punch_direction_warranted=false` if the punchline fails to justify the buildup.
+
 Anchor bands — use as RANGES to interpolate within, never as magnets to hover near:
   1.0–1.5    a gate failed, or frame_b is NOT_ESTABLISHED, or resolve does not happen
   1.5–2.0    comic_register = dark_fiction (mechanism may work but this is not a joke)
@@ -250,6 +296,23 @@ Anchor bands — use as RANGES to interpolate within, never as magnets to hover 
              not having seen it (e.g. "co-lander/colander", "staggering" drunk vs. idiom)
   4.5–5.0    reader is the one who built the wrong scene and is left holding it
 
+DEPTH OF IMPLICATED: not all `implicated` cases score 4.5+. The depth varies:
+  SHALLOW implication (score 3.5–4.0): reader made a quick one-step assumption that turned out wrong.
+    The reader applied a conventional assumption (condom = sex use; person crying = sad) but the
+    resolution requires only "a_beat." The reader is mildly caught but not deeply embarrassed.
+  DEEP implication (score 4.5–5.0): reader BUILT AN ELABORATE SCENE from their own imagination.
+    Multiple sentences of internal scene construction. The reader filled in physical details, emotions,
+    narrative arc — all wrong. Resolution requires "real_work." Reader is left holding the elaborate
+    wrong scene they built. Example: sperm jar joke (reader constructed a detailed scene of the man
+    in a clinic booth; not hinted at anywhere in the text).
+
+  The cannabis-plant / botanical-metaphor joke (j016) falls in the 4.5–5.0 range because:
+    (1) The reader supplied the sex-ed metaphorical interpretation to LITERAL botanical text over
+    multiple sentences, (2) the reader's cultural knowledge did the work, not the text, (3) real_work
+    to resolve. Compare to a one-step conventional assumption: that is 3.5–4.0.
+
+  Test: "How long was the wrong scene, and how many steps did the reader construct it in?" One step = 3.5–4.0. Elaborate multi-step construction = 4.5–5.0.
+
 ## WORN TEMPLATES — detect before scoring
 
 These shapes are so familiar the reader predicts the reveal. Mark template_familiar=true:
@@ -260,11 +323,18 @@ These shapes are so familiar the reader predicts the reveal. Mark template_famil
 - Hell/afterlife with a twist on torment
 - Three-unit pattern where the third breaks the rule in the opposite direction
 - Seeker/guru parable where the teacher corrects a single last attachment
-- Any riddle of the form "what does X fear most / what do you call X" where the punchline is a pun on the subject's defining trait
+- Any riddle of the form "what does X fear most / what do you call X" where the punchline is a pun on the subject's defining trait.
+  NOTE: this template applies ONLY to the question-format riddle ("What does X fear most?" / "What do you call a X?"). A full NARRATIVE setup (a scene, characters, actions unfolding) that ends in a wordplay punchline is NOT a worn riddle — evaluate it as a convergence joke on how unexpected the pun is.
+  WORN RIDDLE (gate 1 fails, template=true): "What does an arsonist fear most? Getting burned."
+  NARRATIVE + PUN (NOT template — evaluate as convergence): "An armless man asks to ring a church bell, demonstrates by striking it face-first, is knocked out of the tower and killed. A bystander asks if the priest knew him: 'No, but his face rings a bell.'" — "rings a bell" as idiom AND as face literally striking a bell = genuine convergence; the narrative setup is not the worn riddle format.
 - Fourth-wall / meta jokes where the reader is directly addressed and told they have been fooled ("you are the gullible one", "you just got pranked") — the trick is visible before execution and the form is exhausted
 - Gross-out punchlines where the shocking image is the entire payload with no frame correction (the disgust IS the joke)
+- Riddle where the question PRIMES the gross/disturbing answer: if "How does X do Y?" immediately makes the reader anticipate a gross answer (not a dignified one), no innocent belief was installed — the reader is waiting for the reveal, not holding a confident innocent reading. Example: "How does a blind man know when he's done wiping? Taste test." — the question makes any listener expect a gross answer involving a non-visual sense. There is no innocent belief in a dignified tactile method. Gate 1 fails; score 1.0–1.5.
+  EXCEPTION: this rule applies only when the expected answer is GROSS or DISTURBING. If the question could be answered innocuously (a normal product, a neutral action), evaluate on convergence quality instead. "What did the first ant say to the second ant after he farted? It's not me, it's deodorant." — the question does not prime a gross answer; "deodorant" is a normal product associated with masking smells. The irony (blaming deodorant for a smell it's supposed to eliminate) is the convergence. Evaluate on how unexpected and clean the irony is.
 - Touching family vignette (aunt/mother/grandmother who held things together, visited regularly, devoted themselves) followed by dark reveal (crime, causing a death, betrayal) → also mark comic_register=dark_fiction
 - Narrator's bad behavior revealed as punchline WITHOUT genuine escalation: setup is a neutral or sympathetic context; punchline simply discloses that narrator did something bad (trespassed, stalked, sabotaged, cheated). Reader learns a new bad fact — no prior innocent belief about severity is corrected. template_familiar=true, cost_to_reader="none", cap at 2.5. EXCEPTION: if the disclosure is a genuine escalation from setup belief (ordinary complaint → criminal trespass), escalation mechanism still applies and can score above 2.5.
+- Character caught doing something forbidden/secret, makes an implausible alibi: person is discovered doing something they shouldn't (eating forbidden food, meeting a forbidden person, being in a forbidden place) and reacts with a ridiculous excuse or denial. Template: rabbi eating pork says "I ordered an apple"; caught thief says "I was comparing prices." The excuse IS the punchline, but the setup-reveal structure is too familiar. template_familiar=true, cap at 2.5.
+- Man offered sex is more interested in a specific hobby/object (golf clubs, football game, food): the setup explicitly primes sexual expectation, the man declines in favor of a mundane object. The reader follows the WOMAN'S explicit invitation (unzipping her suit, "have you been lonely?") — the reader is NOT constructing from their own imagination, they are following textual priming → cost is `norm_violated` (not `implicated`), and template_familiar=true. Cap at 2.5–2.75.
 
 If template_familiar=true, also apply:
 - cost_to_reader CANNOT be "implicated" — a reader following a familiar script is not exposed
@@ -311,6 +381,20 @@ Implicated (cost_to_reader="implicated") requires ALL three:
 If the setup contains familiar phrases that PRIME a reading (affair/car template primes affair),
 the reader followed a cultural script, not their own imagination → cost is none or norm_violated, not implicated.
 
+PRIMED READING vs SELF-CONSTRUCTED: `implicated` requires the reader to build the wrong scene from their OWN imagination with minimal textual suggestion. If the setup uses MULTIPLE EXPLICIT SIGNALS pointing toward the wrong reading, the reader is following a primed script — cost is `norm_violated`, not `implicated`.
+
+METAPHORICAL MISINTERPRETATION (special implicated case): when the setup uses LITERAL language that the reader interprets METAPHORICALLY because of cultural context, and the punchline reveals the literal interpretation was correct all along, the reader IS `implicated` — they were the one who made literal text metaphorical. The text did not prime the metaphorical reading; the reader supplied it from their own cultural knowledge.
+  Full joke example (implicated, NOT norm_violated):
+  "A 10-year-old girl asks her mum, \"Mummy, how was I born?\"\n\nThe mother smiled and replied: \"Once upon a time, your daddy and I decided to plant a wonderful little seed. Daddy put it in the earth, and I took care of it every single day. After a while, the seed started to grow more and more leaves, and in a few months it turned into a beautiful healthy plant.\n\nSo we took the plant, dried it, rolled it up, smoked it, and got so high that we forgot to wear a condom.\""
+  The text describes a literal plant being grown. The READER interprets "plant a wonderful little seed, daddy put it in the earth" as a sex-education metaphor — because of cultural knowledge about how parents explain conception to children. But the text NEVER said it was a metaphor. The text is botanical throughout. The reader is caught: they sexualized literal botanical language themselves. The mother was describing cannabis cultivation from the start. cost_to_reader = implicated. Score 4.5–5.0 range if gates pass.
+  Full joke example (norm_violated, NOT implicated):
+  "Two statues in a park are brought to life for thirty minutes as a reward for a century of chaste service. They dash into the bushes. Rustling, giggling. Twenty minutes later they emerge dishevelled and grinning. One says, 'Right - now let's do it again, and this time YOU hold the pigeon down and I'LL shit on its head.'"
+  Four setup signals point at sex: "chaste service" (primes release), "dash into bushes" (convention), "rustling / giggling" (convention), "dishevelled and grinning" (convention). Reader followed the text, not their imagination → norm_violated. Compare: the sperm-jar joke never mentions sex anywhere in the text; the reader builds it entirely themselves → implicated.
+
+CRITICAL IMPLICATED vs NORM_VIOLATED DISTINCTION — full joke example:
+  "Two women are playing golf. One tees off, and her ball flies straight into a group of men on the next hole, striking one of them. He clasps his hands over his groin, drops to the ground, and rolls in agony. Mortified, she rushes over: 'Please, let me help - I'm a physical therapist, I can ease the pain.' He resists at first, curled up, but she persists, gently moves his hands aside, loosens his pants, and gives him a tender massage. After a few minutes she smiles and asks, 'How does that feel?' He says, 'Feels great... but I still think my thumb's broken!'"
+  The setup text says "clasps his hands over his groin." The reader did NOT supply the groin injury — the text pointed at it. cost_to_reader = norm_violated (a medical professional treated the wrong injury while the patient accepted it), NOT implicated. Implicated requires the reader to have built the scene with NO textual pointer. When the text says "groin" and the punchline says "thumb," the reader was told — not caught. Score: 4.0.
+
 DELIBERATE ANNOUNCEMENT vs. INADVERTENT EXPOSURE: humor comes from CATCHING someone, not from them
 confessing. If the narrator or character deliberately announces their bad intent or feeling out loud,
 there is no exposure — they are simply revealing themselves as callous. The reader is not catching
@@ -354,6 +438,11 @@ Example: "late husband slept with your sister" → "I don't have a sister" → m
 — rotates who the stranger is, same magnitude, nobody central is exposed.
 Score as cost_to_reader="none" and cap at 2.25–2.5 regardless of mechanism quality.
 
+TRIVIAL DE-ESCALATION — the correcting fact must MEANINGFULLY change the magnitude.
+De-escalation works when the correction deflates something the reader believed was large/prestigious/noble. If the correcting fact is so universally minor that it barely constitutes a real contradiction, the magnitude gap is too small to land. Score 2.0–2.25.
+- "My father always said he wanted to leave this world with nothing. The hospice nurse found three hotel towels in his suitcase." — hotel towel theft is culturally universal (practically everyone considers it acceptable); it barely contradicts the "leaving with nothing" aspiration. The fall from philosophical renunciation to hotel towel pilferer is real but trivially small. Score 2.0–2.25, not 3.0+.
+- Contrast: revealing the father stole from the hospital (medical equipment, medication) would be a meaningful escalation upward, not a trivial de-escalation downward.
+
 The correction must CHANGE THE STAKES (up or down). Swapping equivalent facts about peripheral
 figures is not a correction — it is a substitution.
 
@@ -363,15 +452,26 @@ HARD CAPS — these override the anchor bands with no exceptions:
 - comic_register=dark_fiction → 1.5–2.0
 - template_familiar=true → 2.75 maximum (requires specific articulation of why this instance transcends the template — "the mechanism is clean" is not sufficient)
 
+CULTURAL PUNS — SCORING GUIDANCE:
+Score a pun from the perspective of an INFORMED READER who holds the relevant cultural knowledge. If the convergence is non-obvious even for that reader — i.e., the second reading was not predictable before the final word — score it as any unexpected convergence (3.0–4.0). Do NOT dock for cultural specificity. Large established audiences (Indian mythology, Bollywood, Hindi idioms, classic literature) are full audiences.
+- "Which car did Raavan drive? Dodge Ram." — Raavan is the demon king from the Ramayana; his adversary is Ram (Lord Rama). "Dodge Ram" activates BOTH the car model AND "dodge/evade Ram." Neither reading primes the other without knowing both the mythology AND car brands simultaneously. Score 3.5–4.0 for clean unexpected multi-domain convergence.
+- "China showed Bollywood movies for population control. Which movie? Chini Kam." — requires knowing Hindi ("Chini Kam" = Less Sugar as film title + "Less Chinese" as population-control punchline). Score 3.5+ as unexpected convergence. [Full example in the prompt above.]
+
+MULTI-WORD IDIOMATIC CONVERGENCE:
+When the punchline activates a multi-word idiom AND literal readings simultaneously, the score scales with how unexpected and multi-layered the convergence is.
+- "A Vietnamese woman had triplets and named them Tim, Tam, and Tat. When they got hungry, she went to breastfeed them — Tim got the left one, Tam got the right one, and then she realized there was no tit for Tat." — Three simultaneous readings: "tit for tat" (the idiom = quid pro quo), "tit" (breast/nipple, literal in context of breastfeeding), "Tat" (the baby's name). Three-level convergence. Score 3.5–4.0.
+- "It takes me 15 minutes to walk to the nearest bar from home and 45 minutes to return. The difference is staggering." — "staggering" = astonishing AND walking drunkenly. Two clean overlapping readings; the drunk reading is not visible before the final word. Score 3.5–4.0.
+
 SCORE BY COMPARISON TO ANCHORS — not by formula.
 
 Calibration anchors:
   5.00 — sperm sample jar (reader built the scene themselves, fully implicated)
+  4.00 — "It takes me 15 minutes to walk to the nearest bar from home and 45 minutes to return. The difference is staggering." (two non-obvious overlapping readings)
   3.50 — bagpiper/septic tanks (norm violated, reveal inferred from job title)
   3.00 — grandfather left everything to Charity (fall from grace, reveal named)
   2.75 — son asked why I need coffee / impasta pun (clean, nobody exposed)
   2.00 — teenager/secret boyfriend → church (every gate passes, zero cost)
-  1.50 — boutonnière buzzing (gate 1 fails, orphan clue)
+  1.50 — boutonniere buzzing (gate 1 fails, orphan clue)
 
 Procedure:
 1. Decide which two anchors this joke falls between.

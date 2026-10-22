@@ -124,6 +124,25 @@ settled questions. Add new decisions as they come up.
 | j265 | 3.0 | (was 2.5) "cats can MRI → CAT scan" — genuine surprising convergence, second reading non-obvious |
 | j271 | 3.0 | (was 2.5) "Ray/no matter how annoying" — clean punchline, valid correction |
 
+### Run 11 decisions
+
+| ID | Human | Old score | New score | Reason |
+|----|-------|-----------|-----------|--------|
+| j016 | 4.75 | 3.07 | 4.73 | Metaphorical misinterpretation = implicated: reader sexualized literal botanical text; full text added to prompt |
+| j020 | 4.0 | 2.83 | 3.57 | Cultural pun guidance added: evaluate from informed reader's perspective; Raavan/Dodge Ram is non-obvious convergence |
+| j021 | 4.0 | 2.87 | 3.57 | Same cultural pun fix; Chini Kam example was in prompt but lacked scoring guidance |
+| j022 | 4.0 | 2.93 | 3.72 | Multi-word idiomatic convergence: "tit for Tat" = three simultaneous readings (idiom + anatomy + name) |
+| j717 | 3.5 | 2.47 | 3.86 | Gate 2 fix: "My Rolex!" names the object, reader infers arm was there + materialism; full text in prompt |
+| j035 | 3.5 | — | 3.62 | Gate 2 fix: book title "How to Interpret Your Dreams" is correcting FACT, not mechanism; full text in prompt |
+| j188 | 2.5 | 1.13 | 2.37 | Riddle-primes-gross rule exception: "deodorant" is not gross/disturbing; ironic reversal of normal product |
+| j296 | 2.75 | 1.83 | ~2.6 | King-sized bed = convergence (label activation), not wry_observation; added to MISCLASSIFICATION TRAP |
+| j041 | 3.5 | 2.57 | ~3.0 | Narrative+pun is NOT worn riddle template; "face rings a bell" = genuine convergence |
+| j530 | 2.0 | 3.47 | 2.17 | Trivial de-escalation: hotel towel theft barely contradicts "leave with nothing" aspiration; added principle |
+| j595 | 2.5 | 3.87 | 2.53 | Circular-logic/meta-humor = wry_observation, not belief correction; Cracow/Lemberg example added |
+| j597 | 2.5 | 3.62 | 2.73 | "Caught in forbidden act + ridiculous alibi" = worn template (rabbi/pork) |
+| j643 | 3.25 | 4.37 | 2.62 | "Man prefers X to sex" = worn template; reader follows woman's explicit priming = norm_violated not implicated |
+| j845 | 3.0 | 3.87 | 3.87 | Shallow implicated (one-step assumption) = 3.5–4.0; closer to 3.5; still slightly over human's 3.0 |
+
 ### Convergence quality boundary (established run 7–8)
 
 **Surprising convergence** (warrants 3.0+):
@@ -180,6 +199,7 @@ These are systematic failures in the judge that prompted prompt changes:
 | 9 + rating corrections (j487/j489/j494/j510→2.25; j332/j379/j389/j390/j396/j470→2.5; j094/j130/j217→1.5; j814→2.5) | — | **0.841** | 1.6:1 |
 | 10 | unexplained character motivation → gate 1 fail; dark_fiction examples j566/j569 added | **0.837** | **1.5:1** |
 | 10 + rating corrections (j081/j128→2.0; j566/j569 already 2.5) | — | **0.837** | 1.5:1 |
+| 11 (sample-only) | gate2 CORRECT examples (j016/j717/j035 full text); cultural pun scoring (j020/j021); multi-word idiom convergence (j022/j010 4.0 anchor); narrative-+pun ≠ worn riddle (j041); riddle-primes exception (j188); king-sized bed = convergence not wry (j296); templates: caught-forbidden-alibi, man-prefers-X-to-sex; trivial de-escalation cap; circular-logic → wry_observation; metaphorical misinterpretation = implicated; depth-of-implicated calibration; long-setup tension principle | **0.842** (sample-only; full corpus not re-scored) | **1.5:1** |
 | Random baseline | — | ~0.525–0.555 | — |
 
 ## Additional principles (runs 6–7)
