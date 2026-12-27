@@ -8,10 +8,13 @@ Usage:
 Needs ANTHROPIC_API_KEY in env for the "Generate guess" feature.
 Opens http://localhost:5050 automatically.  Ctrl+C to stop.
 """
+import datetime
 import http.server
 import json
 import os
 import pathlib
+import re
+import subprocess
 import threading
 import urllib.parse
 import webbrowser
@@ -36,7 +39,43 @@ try:
 except ImportError:
     _client = None
     _HAS_API = False
-DATA = ROOT / "data" / "jokes.jsonl"
+DATA    = ROOT / "data" / "jokes.jsonl"
+JOURNAL = ROOT / "data" / "journal.jsonl"
+
+_expansion_lock = threading.Lock()
+
+_NARRATIVE_RE = re.compile(
+    r'\b(walks?\s+into|walking|stumbled?|found?\s+a|went\s+to|sitting\s+at|'
+    r'tells?\s+his|asks?\s+his|arrives?\s+at)\b', re.I
+)
+
+# Loaded from jokes/data/expansions.json — run jokes/scripts/expand_compressed.py to regenerate
+EXPANSIONS_FILE = ROOT / "data" / "expansions.json"
+
+def _load_expansions() -> dict:
+    if EXPANSIONS_FILE.exists():
+        try:
+            return json.loads(EXPANSIONS_FILE.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+    return {}
+
+_expansions: dict = _load_expansions()
+
+
+_NOT_COMPRESSED = {"j659", "j663", "j132", "j251", "j275", "j675"}  # complete jokes that match heuristic but aren't compressed
+
+def _is_compressed(j: dict) -> bool:
+    if j["id"] in _NOT_COMPRESSED:
+        return False
+    if j.get("is_generated"):
+        return False
+    if j.get("not_compressed"):  # manually cleared
+        return False
+    if j.get("compressed"):  # manually flagged
+        return True
+    words = len(j["text"].split())
+    return 15 < words < 65 and bool(_NARRATIVE_RE.search(j["text"]))
 
 # ── Reference examples for the guess prompt ──────────────────────────────────
 _GUESS_SYSTEM = """You annotate jokes for a humor dataset. Produce 4 fields as a JSON object.
@@ -133,21 +172,105 @@ def _guess(joke: dict) -> dict:
     return json.loads(raw)
 
 
+def _expand(joke: dict) -> str:
+    """Ask Claude from memory, then fall back to web search."""
+    if not _client or not _HAS_API:
+        return ""
+    text = joke["text"]
+    try:
+        # Stage 1: Claude from memory
+        prompt = (
+            f"This appears to be a compressed or paraphrased version of a longer joke:\n\n"
+            f"\"{text}\"\n\n"
+            f"If you recognise this joke and know the full original wording, write it out in full. "
+            f"Include all the setup, any back-and-forth, and the punchline. "
+            f"Return ONLY the joke text — no commentary, no attribution, no surrounding quotes. "
+            f"If you don't recognise it or can't expand it confidently, reply with exactly: NOT_FOUND"
+        )
+        msg = _client.messages.create(
+            model="claude-sonnet-4-6", max_tokens=800,
+            messages=[{"role": "user", "content": prompt}],
+        )
+        result = msg.content[0].text.strip()
+        if result != "NOT_FOUND" and len(result) > len(text):
+            return result
+
+        # Stage 2: web search fallback
+        import requests as _req
+        hdrs = {"User-Agent": "Mozilla/5.0 (compatible; joke-expander/1.0)"}
+        r = _req.get(
+            "https://html.duckduckgo.com/html/",
+            params={"q": text[:60].strip() + " joke full text"},
+            headers=hdrs, timeout=10,
+        )
+        snippets = re.findall(r'<a class="result__snippet"[^>]*>(.*?)</a>', r.text, re.S)
+        snippets = [re.sub(r'<[^>]+>', '', s).strip() for s in snippets[:6]]
+        if not snippets:
+            return ""
+        snippet_block = "\n\n".join(f"[{i+1}] {s}" for i, s in enumerate(snippets))
+        prompt2 = (
+            f"Compressed joke: \"{text}\"\n\nSearch snippets:\n{snippet_block}\n\n"
+            f"Extract the FULL joke text. Return ONLY the joke, or exactly: NOT_FOUND"
+        )
+        msg2 = _client.messages.create(
+            model="claude-sonnet-4-6", max_tokens=800,
+            messages=[{"role": "user", "content": prompt2}],
+        )
+        result2 = msg2.content[0].text.strip()
+        if result2 == "NOT_FOUND" or len(result2) <= len(text):
+            return ""
+        return result2
+    except Exception:
+        return ""
+
+
+def _journal(op: str, joke_id: str, data: dict) -> None:
+    entry = {"ts": datetime.datetime.utcnow().isoformat() + "Z", "id": joke_id, "op": op, "data": data}
+    with open(JOURNAL, "a", encoding="utf-8") as f:
+        f.write(json.dumps(entry) + "\n")
+        f.flush()
+        os.fsync(f.fileno())
+
+
+def _write_jokes(jokes: list) -> None:
+    tmp = DATA.with_suffix(".tmp")
+    with open(tmp, "w", encoding="utf-8") as f:
+        for j in jokes:
+            f.write(json.dumps(j) + "\n")
+        f.flush()
+        os.fsync(f.fileno())
+    tmp.replace(DATA)  # atomic: original file untouched if write fails
+
+
+def save_text(joke_id: str, text: str) -> None:
+    jokes = load_jokes()
+    for j in jokes:
+        if j["id"] == joke_id:
+            j["text"] = text.strip()
+    _write_jokes(jokes)
+    _journal("save_text", joke_id, {"text": text.strip()})
+
+
 def load_jokes() -> list[dict]:
     return [json.loads(l) for l in open(DATA, encoding="utf-8") if l.strip()]
 
 
-def save_joke(joke_id: str, reasoning: str, rating=None) -> None:
+def save_joke(joke_id: str, reasoning: str, rating=None, draft: dict | None = None) -> None:
     jokes = load_jokes()
+    changes: dict = {"reasoning": reasoning.strip(), "reviewed": True}
     for j in jokes:
         if j["id"] == joke_id:
             j["reasoning"] = reasoning.strip()
-            j["reviewed"] = True  # mark as human-reviewed on every save
+            j["reviewed"] = True
             if rating is not None:
                 j["rating"] = float(rating)
-    with open(DATA, "w", encoding="utf-8") as f:
-        for j in jokes:
-            f.write(json.dumps(j) + "\n")
+                changes["rating"] = float(rating)
+            if draft is not None:
+                cleaned = {k: draft.get(k, "") for k in ("belief", "pivot", "verdict", "craft")}
+                j["reasoning_draft"] = cleaned
+                changes["reasoning_draft"] = cleaned
+    _write_jokes(jokes)
+    _journal("save_joke", joke_id, changes)
 
 
 # ── HTML ──────────────────────────────────────────────────────────────────────
@@ -187,8 +310,13 @@ HTML = r"""<!doctype html>
   .topbar{position:sticky;top:0;z-index:10;background:var(--bg2);border-bottom:1px solid var(--border);padding:10px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
   .topbar h1{font-size:14px;font-weight:600;flex:none}
   .filter-group{display:flex;gap:4px}
-  .filter-btn{font:inherit;font-size:12px;padding:3px 10px;border-radius:5px;border:1px solid var(--border);background:var(--bg);color:var(--fg2);cursor:pointer}
+  .filter-btn{font:inherit;font-size:12px;padding:4px 10px 3px;border-radius:5px;border:1px solid var(--border);background:var(--bg);color:var(--fg2);cursor:pointer;display:flex;flex-direction:column;gap:3px;min-width:80px}
   .filter-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .filter-btn.active .tab-bar{background:rgba(255,255,255,.35)}
+  .filter-btn.active .tab-fill{background:#fff}
+  .tab-label{display:flex;justify-content:space-between;align-items:center;gap:6px;white-space:nowrap}
+  .tab-bar{height:3px;background:var(--border);border-radius:2px;overflow:hidden;width:100%}
+  .tab-fill{height:100%;border-radius:2px;background:var(--accent);transition:width .4s}
   .prog-wrap{display:flex;align-items:center;gap:8px;flex:1;min-width:140px}
   .prog-bar{flex:1;height:5px;background:var(--border);border-radius:3px;overflow:hidden}
   .prog-fill{height:100%;background:var(--accent);border-radius:3px;transition:width .3s}
@@ -209,10 +337,20 @@ HTML = r"""<!doctype html>
   .b-test{background:var(--accent);color:#fff;opacity:.85}
   .b-train{background:var(--border);color:var(--fg2)}
   .b-draft{background:var(--amber-bg);color:var(--amber);animation:pulse 2s infinite}
+  .b-fresh{background:#fee2e2;color:#dc2626}
+  .b-partial{background:#fef9c3;color:#a16207}
+  .b-solid{background:var(--green-bg);color:var(--green)}
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
   .rating{margin-left:auto;font-size:12px;color:var(--fg2)}
   .rating b{color:var(--fg)}
   .joke-text{font-family:'Spectral',Georgia,serif;font-size:18px;line-height:1.65}
+  .expand-panel{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+  .expand-label{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--fg);opacity:.7}
+  .expand-result{font-family:'Spectral',Georgia,serif;font-size:15px;line-height:1.65;background:var(--bg);border:1.5px solid var(--accent);border-radius:var(--radius);padding:12px 16px;color:var(--fg);resize:vertical;width:100%;box-sizing:border-box}
+  .expand-actions{display:flex;gap:8px;align-items:center}
+  .expand-btn{font-size:12px;padding:5px 12px}
+  .expand-spinner{display:inline-block;width:10px;height:10px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .6s linear infinite;margin-right:6px;vertical-align:middle;display:none}
+  .expand-spinner.active{display:inline-block}
 
   /* ref cards */
   .refs{display:flex;flex-direction:column;gap:8px}
@@ -269,9 +407,26 @@ HTML = r"""<!doctype html>
 <div class="topbar">
   <h1>Reasoning Editor</h1>
   <div class="filter-group">
-    <button class="filter-btn active" data-filter="gaps" onclick="setFilter('gaps')">Gaps <span id="gap-count"></span></button>
-    <button class="filter-btn" data-filter="unreviewed" onclick="setFilter('unreviewed')">Unreviewed <span id="unrev-count"></span></button>
-    <button class="filter-btn" data-filter="all" onclick="setFilter('all')">All</button>
+    <button class="filter-btn active" data-filter="gaps" onclick="setFilter('gaps')">
+      <span class="tab-label">Gaps <span id="gap-count"></span></span>
+      <div class="tab-bar"><div class="tab-fill" id="gaps-fill" style="width:0%"></div></div>
+    </button>
+    <button class="filter-btn" data-filter="unreviewed" onclick="setFilter('unreviewed')">
+      <span class="tab-label">Unreviewed <span id="unrev-count"></span></span>
+      <div class="tab-bar"><div class="tab-fill" id="unrev-fill" style="width:0%"></div></div>
+    </button>
+    <button class="filter-btn" data-filter="fresh" onclick="setFilter('fresh')">
+      <span class="tab-label">Fresh only <span id="fresh-count"></span></span>
+      <div class="tab-bar"><div class="tab-fill" id="fresh-fill" style="width:0%"></div></div>
+    </button>
+    <button class="filter-btn" data-filter="compressed" onclick="setFilter('compressed')">
+      <span class="tab-label">Compressed <span id="comp-count"></span></span>
+      <div class="tab-bar"><div class="tab-fill" id="comp-fill" style="width:0%"></div></div>
+    </button>
+    <button class="filter-btn" data-filter="all" onclick="setFilter('all')">
+      <span class="tab-label">All <span id="all-count"></span></span>
+      <div class="tab-bar"><div class="tab-fill" id="all-fill" style="width:0%"></div></div>
+    </button>
   </div>
   <div class="prog-wrap">
     <div class="prog-bar"><div class="prog-fill" id="pfill" style="width:0%"></div></div>
@@ -294,6 +449,7 @@ let jokes=[], filtered=[], idx=0, filter='gaps', lookup={}, hasApi=false, saveTi
 
 async function init(){
   const [jRes, apiRes] = await Promise.all([fetch('/api/jokes'), fetch('/api/has-api')]);
+  loadExpansions();
   jokes = await jRes.json();
   hasApi = (await apiRes.json()).ok;
   jokes.forEach(j=>lookup[j.id]=j);
@@ -308,18 +464,73 @@ function setFilter(f){
 
 const STUBS = new Set(['User agreed.','User confirmed.','guilty-narrator payload']);
 
+const NARRATIVE_RE = /\b(walks?\s+into|walking|stumbled?|found?\s+a|went\s+to|sitting\s+at|tells?\s+his|asks?\s+his|arrives?\s+at)\b/i;
+const NOT_COMPRESSED = new Set(['j659','j663','j132','j251','j275','j675']);
+function isCompressed(j){
+  if(NOT_COMPRESSED.has(j.id)) return false;
+  if(j.is_generated) return false;
+  if(j.not_compressed) return false;
+  if(j.compressed) return true;
+  const words = j.text.trim().split(/\s+/).length;
+  return words < 65 && words > 15 && (NARRATIVE_RE.test(j.text));
+}
+
 function applyFilter(){
   const isGap  = j=>j.rating==null||!j.reasoning||!j.reasoning.trim()||STUBS.has(j.reasoning.trim());
   const isUnrev= j=>j.reviewed===false && !isGap(j);
-  if(filter==='gaps')       filtered=jokes.filter(isGap);
+  const isFresh= j=>j.reviewed===false && !isGap(j) && j.hint_quality==='none';
+  const isComp = j=>isCompressed(j);
+  if(filter==='gaps')            filtered=jokes.filter(isGap);
   else if(filter==='unreviewed') filtered=jokes.filter(isUnrev);
-  else filtered=[...jokes];
+  else if(filter==='fresh')      filtered=jokes.filter(isFresh);
+  else if(filter==='compressed') filtered=jokes.filter(isComp);
+  else                           filtered=[...jokes];
 
-  const gc=document.getElementById('gap-count');
-  if(gc) gc.textContent='('+jokes.filter(isGap).length+')';
-  const uc=document.getElementById('unrev-count');
-  if(uc) uc.textContent='('+jokes.filter(isUnrev).length+')';
+  const nGap  = jokes.filter(isGap).length;
+  const nUnrev= jokes.filter(isUnrev).length;
+  const nFresh= jokes.filter(isFresh).length;
+  const nComp = jokes.filter(isComp).length;
+  const nDone = jokes.filter(j=>!isGap(j)&&!isUnrev(j)).length;
+  const n     = jokes.length;
+
+  const gc=document.getElementById('gap-count');   if(gc) gc.textContent='('+nGap+')';
+  const uc=document.getElementById('unrev-count'); if(uc) uc.textContent='('+nUnrev+')';
+  const fc=document.getElementById('fresh-count'); if(fc) fc.textContent='('+nFresh+')';
+  const cc=document.getElementById('comp-count');  if(cc) cc.textContent='('+nComp+')';
+  const ac=document.getElementById('all-count');   if(ac) ac.textContent='('+nDone+'/'+n+')';
+
+  const setBar=(id, pct)=>{ const el=document.getElementById(id); if(el) el.style.width=pct+'%'; };
+  setBar('gaps-fill',  nGap  ? Math.max(2, Math.round((1-nGap/n)*100))  : 100);
+  setBar('unrev-fill', nUnrev? Math.max(2, Math.round((1-nUnrev/n)*100)): 100);
+  setBar('fresh-fill', nFresh? Math.max(2, Math.round((1-nFresh/n)*100)): 100);
+  setBar('comp-fill',  nComp ? Math.max(2, Math.round((1-nComp/n)*100)) : 100);
+  setBar('all-fill',   n     ? Math.round(nDone/n*100)                   : 0);
+
   updateProg(); render();
+}
+
+function updateCounts(){
+  const isGap  = j=>j.rating==null||!j.reasoning||!j.reasoning.trim()||STUBS.has(j.reasoning.trim());
+  const isUnrev= j=>j.reviewed===false && !isGap(j);
+  const isFresh= j=>j.reviewed===false && !isGap(j) && j.hint_quality==='none';
+  const isComp = j=>isCompressed(j);
+  const nGap  = jokes.filter(isGap).length;
+  const nUnrev= jokes.filter(isUnrev).length;
+  const nFresh= jokes.filter(isFresh).length;
+  const nComp = jokes.filter(isComp).length;
+  const nDone = jokes.filter(j=>!isGap(j)&&!isUnrev(j)).length;
+  const n     = jokes.length;
+  const gc=document.getElementById('gap-count');   if(gc) gc.textContent='('+nGap+')';
+  const uc=document.getElementById('unrev-count'); if(uc) uc.textContent='('+nUnrev+')';
+  const fc=document.getElementById('fresh-count'); if(fc) fc.textContent='('+nFresh+')';
+  const cc=document.getElementById('comp-count');  if(cc) cc.textContent='('+nComp+')';
+  const ac=document.getElementById('all-count');   if(ac) ac.textContent='('+nDone+'/'+n+')';
+  const setBar=(id,pct)=>{ const el=document.getElementById(id); if(el) el.style.width=pct+'%'; };
+  setBar('gaps-fill',  nGap  ? Math.max(2,Math.round((1-nGap/n)*100))  : 100);
+  setBar('unrev-fill', nUnrev? Math.max(2,Math.round((1-nUnrev/n)*100)): 100);
+  setBar('fresh-fill', nFresh? Math.max(2,Math.round((1-nFresh/n)*100)): 100);
+  setBar('comp-fill',  nComp ? Math.max(2,Math.round((1-nComp/n)*100)) : 100);
+  setBar('all-fill',   n     ? Math.round(nDone/n*100)                  : 0);
 }
 
 function updateProg(){
@@ -385,7 +596,7 @@ function render(){
   const refs=findRefs(j.reasoning);
   const hasPrev=j.reasoning&&j.reasoning.trim();
   const isDraft = j.reviewed===false;
-  const draft = isDraft && j.reasoning_draft ? j.reasoning_draft : {};
+  const draft = j.reasoning_draft || {};
 
   main.innerHTML = `
     <div class="joke-card">
@@ -394,9 +605,21 @@ function render(){
         <span class="badge ${j.is_generated?'b-gen':'b-found'}">${j.is_generated?'generated':'found'}</span>
         <span class="badge ${j.split==='test'?'b-test':'b-train'}">${j.split||'?'}</span>
         ${j.reviewed===false?'<span class="badge b-draft">draft</span>':''}
+        ${j.hint_quality==='none'?'<span class="badge b-fresh" title="Generated fresh — no useful prior reasoning">fresh</span>':j.hint_quality==='partial'?'<span class="badge b-partial" title="Partial clue from prior reasoning">partial</span>':j.hint_quality==='solid'?'<span class="badge b-solid" title="Prior reasoning was used as core">solid</span>':''}
         <span class="rating">Rating: <b>${j.rating??'—'}</b></span>
       </div>
       <div class="joke-text">${esc(j.text)}</div>
+      ${isCompressed(j)?`<div id="expand-panel" class="expand-panel">
+        <label class="expand-label">Proposed full text <span style="font-weight:400;opacity:.6">(edit or paste your own)</span></label>
+        <textarea id="expand-result" class="expand-result" rows="6" placeholder="Paste the full joke text here, or click Find full text…" oninput="onExpandEdit()"></textarea>
+        <div class="expand-actions">
+          <button class="btn primary" id="accept-btn" onclick="acceptFull()" disabled>Accept</button>
+          <button class="btn" onclick="skipFull()">Skip</button>
+          <button class="btn expand-btn" id="find-btn" onclick="findFull()" ${!hasApi?'disabled':''}>
+            <span class="expand-spinner" id="expand-spinner"></span>Find full text
+          </button>
+        </div>
+      </div>`:''}
     </div>
 
     <div class="rating-row">
@@ -439,6 +662,7 @@ function render(){
       <button class="btn" onclick="go(-1)" ${idx===0?'disabled':''}>← Prev</button>
       <button class="btn" onclick="go(1)"  ${idx>=filtered.length-1?'disabled':''}>Next →</button>
       <button id="save-btn" class="btn primary" onclick="save()">Save</button>
+      ${!isCompressed(j)?`<button class="btn" title="Flag this joke's text as compressed/shortened" onclick="markCompressed()" style="font-size:11px;opacity:.7">⚑ Compressed</button>`:''}
     </div>
     <div class="hint">
       <kbd>Ctrl</kbd>+<kbd>Enter</kbd> save &nbsp;·&nbsp;
@@ -453,6 +677,9 @@ function render(){
     if(el) autoResize(el);
   });
   document.getElementById('f-belief')?.focus();
+  // show pre-fetched expansion if this is a compressed joke
+  const jj = filtered[idx];
+  if(jj && isCompressed(jj)) showExpansion(jj);
 }
 
 function onType(ta){
@@ -504,22 +731,30 @@ async function save(){
   const vals=fieldValues();
   const reasoning=combineReasoning(vals);
 
+  // Don't overwrite non-empty existing data with an empty save (e.g. blur after navigation)
+  if(!reasoning && j.reasoning && j.reasoning.trim()) return;
+
   const saveBtn=document.getElementById('save-btn');
   const ratingToSave = pendingRating !== null ? pendingRating : (j.rating ?? null);
+  const hasDraft = Object.values(vals).some(v => v.trim());
   try{
     const res=await fetch('/api/save',{
       method:'POST',
       headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({id:j.id, reasoning, rating:ratingToSave}),
+      body:JSON.stringify({id:j.id, reasoning, rating:ratingToSave, ...(hasDraft ? {draft:vals} : {})}),
     });
     if(!res.ok) throw new Error();
     j.reasoning=reasoning;
+    j.reasoning_draft=vals;
     if(ratingToSave!==null){ j.rating=ratingToSave; lookup[j.id].rating=ratingToSave; }
     lookup[j.id].reasoning=reasoning;
+    lookup[j.id].reasoning_draft=vals;
 
+    j.reviewed=true; lookup[j.id].reviewed=true;
     if(saveBtn){ saveBtn.textContent='Saved ✓'; saveBtn.disabled=true; }
     setTimeout(()=>{ if(saveBtn){ saveBtn.textContent='Save'; saveBtn.disabled=false; } }, 1800);
     updateProg();
+    updateCounts();
   }catch{
     if(saveBtn){ saveBtn.textContent='Failed'; }
     setTimeout(()=>{ if(saveBtn){ saveBtn.textContent='Save'; saveBtn.disabled=false; } }, 2000);
@@ -531,6 +766,7 @@ function go(dir){
   pendingRating=null;
   idx=Math.max(0,Math.min(filtered.length-1,idx+dir));
   updateProg(); render();
+  clearTimeout(saveTimer);  // render() triggers blur on old textareas → new timer; kill it
 }
 
 function setStatus(msg,cls){
@@ -547,6 +783,114 @@ document.addEventListener('keydown',e=>{
 });
 
 init();
+
+let _foundFullText = '';
+let _expansions = {};
+
+async function loadExpansions(){
+  try{
+    const r = await fetch('/api/expansions');
+    _expansions = await r.json();
+  } catch(e){}
+  const j = filtered[idx];
+  if(j && isCompressed(j)) showExpansion(j);
+}
+
+function showExpansion(j){
+  const ta = document.getElementById('expand-result');
+  if(!ta) return;
+  const exp = _expansions[j.id];
+  if(exp && exp.status === 'done' && exp.text){
+    ta.value = exp.text;
+    _enableAccept();
+  }
+  // textarea is always visible — nothing to show/hide
+}
+
+function onExpandEdit(){
+  const ta = document.getElementById('expand-result');
+  if(ta && ta.value.trim()) _enableAccept();
+  else _disableAccept();
+}
+
+function _enableAccept(){
+  const btn = document.getElementById('accept-btn');
+  if(btn) btn.disabled = false;
+}
+function _disableAccept(){
+  const btn = document.getElementById('accept-btn');
+  if(btn) btn.disabled = true;
+}
+
+async function findFull(){
+  const j = filtered[idx];
+  if(!j) return;
+  const btn  = document.getElementById('find-btn');
+  const spin = document.getElementById('expand-spinner');
+  const ta   = document.getElementById('expand-result');
+  if(btn){ btn.disabled=true; }
+  if(spin) spin.classList.add('active');
+  try{
+    const res = await fetch('/api/expand',{
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({id: j.id})
+    });
+    const data = await res.json();
+    if(data.text && data.text.trim().length > j.text.length){
+      if(ta){ ta.value = data.text.trim(); _enableAccept(); }
+      _expansions[j.id] = {status:'done', text: data.text.trim()};
+    } else {
+      if(ta && !ta.value.trim()) ta.placeholder = 'No fuller version found — paste manually.';
+    }
+  } catch(e){
+    if(ta && !ta.value.trim()) ta.placeholder = 'Search failed — paste manually.';
+  }
+  if(btn){ btn.disabled=false; }
+  if(spin) spin.classList.remove('active');
+}
+
+async function acceptFull(){
+  const j = filtered[idx];
+  if(!j) return;
+  const ta = document.getElementById('expand-result');
+  const newText = ta ? ta.value.trim() : '';
+  if(!newText) return;
+  await fetch('/api/save-text', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({id: j.id, text: newText})
+  });
+  // Always mark as full text — accepting means "this is correct"
+  await fetch('/api/mark-not-compressed', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({id: j.id})
+  });
+  const master = jokes.find(x=>x.id===j.id);
+  if(master){ master.text = newText; master.not_compressed = true; j.text = newText; j.not_compressed = true; }
+  document.querySelector('.joke-text').textContent = newText;
+  _disableAccept();
+  document.getElementById('accept-btn').textContent = '✓ Saved';
+  // Remove from compressed filter immediately
+  applyFilter();
+}
+
+function skipFull(){
+  const ta = document.getElementById('expand-result');
+  if(ta) ta.value = '';
+  _disableAccept();
+}
+
+async function markCompressed(){
+  const j = filtered[idx];
+  if(!j) return;
+  await fetch('/api/mark-compressed', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({id: j.id})
+  });
+  const master = jokes.find(x=>x.id===j.id);
+  if(master) master.compressed = true;
+  j.compressed = true;
+  applyFilter(); render();
+}
 </script>
 """
 
@@ -560,6 +904,9 @@ class Handler(http.server.BaseHTTPRequestHandler):
             self._ok("application/json", json.dumps(load_jokes()).encode())
         elif p == "/api/has-api":
             self._ok("application/json", json.dumps({"ok": _HAS_API}).encode())
+        elif p == "/api/expansions":
+            with _expansion_lock:
+                self._ok("application/json", json.dumps(_expansions).encode())
         else:
             self._send(404, "text/plain", b"Not found")
 
@@ -570,7 +917,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
 
         if p == "/api/save":
             try:
-                save_joke(body["id"], body.get("reasoning", ""), body.get("rating"))
+                save_joke(body["id"], body.get("reasoning", ""), body.get("rating"), body.get("draft"))
                 self._ok("application/json", b'{"ok":true}')
             except Exception as e:
                 self._send(500, "application/json", json.dumps({"error": str(e)}).encode())
@@ -586,6 +933,53 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 self._ok("application/json", json.dumps(result).encode())
             except Exception as e:
                 self._send(500, "application/json", json.dumps({"error": str(e)}).encode())
+
+        elif p == "/api/expand":
+            try:
+                joke_id = body["id"]
+                joke = next((j for j in load_jokes() if j["id"] == joke_id), None)
+                if not joke:
+                    self._send(404, "application/json", b'{"error":"not found"}')
+                    return
+                full_text = _expand(joke)
+                self._ok("application/json", json.dumps({"text": full_text}).encode())
+            except Exception as e:
+                self._send(500, "application/json", json.dumps({"error": str(e)}).encode())
+
+        elif p == "/api/save-text":
+            try:
+                save_text(body["id"], body["text"])
+                self._ok("application/json", b'{"ok":true}')
+            except Exception as e:
+                self._send(500, "application/json", json.dumps({"error": str(e)}).encode())
+
+        elif p == "/api/mark-not-compressed":
+            try:
+                joke_id = body["id"]
+                jokes = load_jokes()
+                for j in jokes:
+                    if j["id"] == joke_id:
+                        j["not_compressed"] = True
+                        j.pop("compressed", None)
+                _write_jokes(jokes)
+                _journal("mark_not_compressed", joke_id, {"not_compressed": True})
+                self._ok("application/json", b'{"ok":true}')
+            except Exception as e:
+                self._send(500, "application/json", json.dumps({"error": str(e)}).encode())
+
+        elif p == "/api/mark-compressed":
+            try:
+                joke_id = body["id"]
+                jokes = load_jokes()
+                for j in jokes:
+                    if j["id"] == joke_id:
+                        j["compressed"] = True
+                _write_jokes(jokes)
+                # expansion must be regenerated offline via expand_compressed.py
+                self._ok("application/json", b'{"ok":true}')
+            except Exception as e:
+                self._send(500, "application/json", json.dumps({"error": str(e)}).encode())
+
         else:
             self._send(404, "text/plain", b"Not found")
 
@@ -604,6 +998,29 @@ class Handler(http.server.BaseHTTPRequestHandler):
         pass
 
 
+def _git_commit_loop(interval: int = 600) -> None:
+    import time
+    _data_rel    = str(DATA.relative_to(_PROJECT_ROOT))
+    _journal_rel = str(JOURNAL.relative_to(_PROJECT_ROOT))
+    while True:
+        time.sleep(interval)
+        try:
+            changed = subprocess.run(
+                ["git", "diff", "--quiet", _data_rel],
+                cwd=_PROJECT_ROOT, capture_output=True,
+            ).returncode != 0
+            if not changed:
+                continue
+            ts = datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC")
+            subprocess.run(["git", "add", _data_rel, _journal_rel],
+                           cwd=_PROJECT_ROOT, capture_output=True)
+            subprocess.run(["git", "commit", "-m", f"auto: reasoning editor saves {ts}"],
+                           cwd=_PROJECT_ROOT, capture_output=True)
+            print(f"[git] committed editor changes at {ts}")
+        except Exception as e:
+            print(f"[git] commit failed: {e}")
+
+
 if __name__ == "__main__":
     import socket as _socket
     port = 5050
@@ -611,6 +1028,8 @@ if __name__ == "__main__":
     server = http.server.HTTPServer(("localhost", port), Handler)
     url = f"http://localhost:{port}"
     threading.Timer(0.4, lambda: webbrowser.open(url)).start()
+    _commit_thread = threading.Thread(target=_git_commit_loop, daemon=True)
+    _commit_thread.start()
     print(f"Reasoning editor → {url}")
     if not _HAS_API:
         print("  ⚠  ANTHROPIC_API_KEY not set — Generate guess will be disabled.")
