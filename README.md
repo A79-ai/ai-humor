@@ -6,14 +6,14 @@ This repo has what came out of that project: 904 jokes I rated and annotated by 
 
 The short version of what I ran into: once you teach a model the structure of a joke, it can produce jokes that pass every structural check and still aren't funny. Getting a judge to tell the difference took about a year of iteration.
 
-The full story is in the [blog post](https://github.com/A79-ai/creative-ai/tree/main/jokes).
+The full story is in the [blog post](https://github.com/A79-ai/ai-humor).
 
 ---
 
 ## Quick start
 
 ```bash
-pip install git+https://github.com/A79-ai/creative-ai.git#subdirectory=jokes
+pip install git+https://github.com/A79-ai/ai-humor.git
 export ANTHROPIC_API_KEY=sk-ant-...
 
 python3 judge/score.py "Why did the scarecrow win an award? Outstanding in his field."
@@ -121,7 +121,7 @@ Open a PR with your result file and a new row in the table. See `CONTRIBUTING.md
   author    = {Amit Prakash},
   title     = {FrameShift: A Corpus, Rubric, and Validated Judge for Computational Humor Research},
   year      = {2026},
-  url       = {https://github.com/A79-ai/creative-ai/tree/main/jokes},
+  url       = {https://github.com/A79-ai/ai-humor},
 }
 ```
 
