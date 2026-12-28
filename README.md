@@ -1,44 +1,140 @@
-# Jokes
+# FrameShift
 
-A ladder of experiments on whether an LLM can be made funnier by giving it
-thinking traces, a judge to prune against, and an index of ideas it would not
-have reached on its own.
+I've been collecting and telling jokes since I was six. When I wanted an AI side project in a less crowded area, humor felt like the right one. It's genuinely hard, and unlike most creative tasks, a joke tells you in three seconds whether it worked.
 
-Jokes are the test task because they are short, cheap to generate, and easy to
-score. The pipeline is the point; the blog task below reruns the same ladder on
-longer-form output.
+This repo has what came out of that project: 904 jokes I rated and annotated by hand, a judge that scores jokes on a 1–5 scale, and a benchmark for testing how well models can tell what's funny.
 
-## Fixed pieces
+The short version of what I ran into: once you teach a model the structure of a joke, it can produce jokes that pass every structural check and still aren't funny. Getting a judge to tell the difference took about a year of iteration.
 
-Built once, then frozen. Nothing below is allowed to drift between experiments.
+The full story is in the [blog post](https://github.com/A79-ai/creative-ai/tree/main/jokes).
 
-- **Judge / discriminator** — joke scorer built from the rated jokes JSONL plus
-  the rubric. Model, prompt, and rubric are fixed. Exposed as a stateless
-  CLI/API call (joke in, score out) so it stays consistent across runs, unlike
-  a long chat.
-- **Baseline** — a weaker base LLM produces jokes with no help; scored by the
-  judge. Every experiment is measured against this number.
+---
 
-## Experiments
+## Quick start
 
-1. **Discriminator validation** — show the frozen judge does a good job on its own, before anything else is measured against it.
-2. **K-shot traces** — put example thinking traces (e.g. the "dying alone" → suicide bomber path) in the prompt; show scores rise over baseline.
-3. **Generate and prune, no traces** — base LLM generates ~10 candidates, judge picks the best. No path, just search plus selection.
-4. **Traces plus generate and prune** — show traces, ask the LLM to reason the same way (start from an expression like "cold feet", find the complementary idea itself, combine, build the joke), then prune with the judge.
-5. **Idea index retrieval** — same as 4, plus a retrieve tool over a repository of ideas (10–100 to start) the LLM cannot think of on its own. Traces stay constant; retrieved ideas are added to the prompt.
-6. **Diverse index** — swap the jokes-only index for a cross-domain one (essays, films, science). Show jokes get better with the broader index. ~2,000 entries at ~200 tokens each still fits in context.
-7. **Memory tagging** — independent of the creativity pipeline: prompt an LLM on a call transcript (or a post like the "breathing the same air" example) to pull out the interesting segments, explain why each is interesting, and generate tags. Tags plus context become metadata on the stored segment. This is the "intelligent memory" claim.
+```bash
+pip install git+https://github.com/A79-ai/creative-ai.git#subdirectory=jokes
+export ANTHROPIC_API_KEY=sk-ant-...
 
-## Follow-ons
-
-- **Blog pipeline** — rerun the same ladder on a blog task (baseline blog from five news articles on a given date, then judge, then traces, then index), once the joke pipeline works end to end.
-- **Fine-tuning** on a few thousand traces. Deferred until there is training infrastructure.
-- A toy Poisson-distribution proof of the generator/evaluator loop was floated as a first theoretical check and set aside in favour of the concrete pipeline.
-
-## Layout
-
+python3 judge/score.py "Why did the scarecrow win an award? Outstanding in his field."
 ```
-jokes/
-  README.md      this file
-  data/          raw data, checked in — see data/README.md
+
+Output:
+```json
+{
+  "id": "cli",
+  "score": 2.63,
+  "diagnosis": {
+    "comic_register": "joke",
+    "lane": "belief_correction",
+    "gate1_pass": true,
+    "gate2_inferred": true,
+    "cost_to_reader": "none",
+    "distance_to_resolution": "instant",
+    "template_familiar": true,
+    ...
+  }
+}
 ```
+
+Or read from stdin:
+```bash
+echo "My wife told me I had to stop acting like a flamingo. I had to put my foot down." | python3 judge/score.py -
+```
+
+---
+
+## What's in here
+
+| Artifact | Location | What it is |
+|---|---|---|
+| Corpus | `data/jokes.jsonl` | 904 jokes I rated by hand, with annotations, scores, and origin traces |
+| Rubric | `judge/rubric_merged.md` | The rubric the judge uses, with worked examples from the corpus |
+| K-shot examples | `judge/kshot_examples.md` | 16 annotated jokes included in the judge prompt |
+| Judge | `judge/judge.py` | Model-agnostic scorer with file caching and prompt caching |
+| Score CLI | `judge/score.py` | CLI wrapper to score a single joke |
+| Benchmark runner | `benchmark/run_model.py` | Runs any model on the measurement set and outputs AUC, Spearman r, and accuracy |
+| Measurement set | `data/measurement_set_ids.txt` | 100 frozen joke IDs with human ratings, stratified by rating band and generation source |
+
+---
+
+## How the judge works
+
+My first attempt was plain K-shot prompting: hand the model examples of jokes with my ratings and explanations, then ask it to score new ones. It rated jokes too high about 2.4 times as often as too low.
+
+So I wrote a rubric based on how I think jokes actually work. Most jokes are two stories stitched together. The setup leaves the reader holding one specific belief, and the punchline flips it to another. Giving the model that rubric moved Sonnet's Spearman correlation against my ratings from 0.25 to 0.44 on a held-out set.
+
+Then I tried using the rubric in a generation loop: generate variations, score them, keep the winners, repeat. Every joke that came out passed the rubric, and every single one fell flat. Because I had built the rubric only from jokes that worked, it had no way to spot something that checked every box and was still empty.
+
+What finally helped was forcing the judge to simulate a cold reader. Before scoring anything, it stops at the end of the setup and writes out what an audience member actually believes at that moment. That catches a huge share of bad generated jokes, especially the ones where the setup never really establishes a belief or gives away the punchline too early.
+
+After 11 rounds of iterating on specific failure modes, the judge reached 0.842 AUC on the eval set. In the current rubric, every joke goes through three main checks:
+
+- **Gate 1 (setup belief):** Does the setup leave the reader holding one clear, innocent belief? If the reader is already suspicious, or the setup is too vague, there's nothing to flip. Failures cap at 1.5.
+- **Gate 2 (inferred resolution):** Does the reader get to close the gap themselves? If the punchline explains the joke instead of letting it land, the payoff is gone. Failures cap at 2.25.
+- **Cost to the reader:** A clean correction on its own usually tops out around 2.5–2.75. To clear 3.0, the flip has to sting a little or leave something behind: you realized you built the wrong picture in your head, a social norm got poked and left standing, or someone's pedestal just gave way.
+
+The full rubric with worked examples at every rating band is in `judge/rubric_merged.md`, and the iteration history is in `EXPERIMENTS.md`.
+
+---
+
+## Why generated jokes keep failing
+
+Even with the rubric, models tend to break in the same few ways when they try to write jokes:
+
+- **They lose track of who knows what.** A lot of jokes depend on one character not knowing something another character knows. Models can set that up in the first sentence and forget it by the second, because they're tracking phrasing rather than what each person in the scene actually knows.
+- **They don't sanity-check the story.** Once a model lands on something that sounds clever, it stops checking whether the scene makes sense. Obvious plot holes go right past it until you point them out.
+- **They can't picture the scene.** Some jokes work partly because of the image they paint — something absurd or endearing before the pivot even lands. Models can mimic the linguistic structure of this, but they don't have a real sense of which images are charming and which are just odd. The inverse matters too: setups that fall apart the moment you try to picture them. I saw one where a police officer administering a sobriety test is mistaken for a dance instructor. If you actually imagine it, the scene is too implausible to hold as a sincere belief, so the punchline has nothing to correct — but the model generated it and scored it well.
+- **They know the rules but can't feel them.** A lot of what makes something funny is subtle: the register a punchline needs to land in, the right distance between setup and correction, whether a word choice adds lightness or kills it. Models know all of this in theory and when you explain a flaw they get it right away. Getting it right while writing, without being told, is the part they haven't cracked.
+
+---
+
+## Leaderboard
+
+Evaluated on the 100-joke measurement set (`data/measurement_set_ids.txt`), using 3.0 as the bar for a joke that actually works. The judge works with any model that can reliably return structured JSON. Add your model by running the benchmark and opening a PR.
+
+| Model | Spearman r | Acc@3.0 |
+|---|---|---|
+| GPT-6.3 Astra | **0.745** | 91% |
+| GPT-6.2 Sol | 0.623 | 84% |
+| Opus 5.5 | 0.552 | 78% |
+| GPT-6 Luna | 0.545 | 80% |
+| claude-sonnet-4-6 | 0.385 | 73% |
+| claude-haiku-5-5 | 0.118 | 70% |
+| *your model* | | |
+
+To add a result:
+
+```bash
+python3 benchmark/run_model.py --model <model-id>
+# results saved to benchmark/results/<model>_<timestamp>.json
+```
+
+Open a PR with your result file and a new row in the table. See `CONTRIBUTING.md` for the full protocol.
+
+---
+
+## Cite & license
+
+```bibtex
+@misc{frameshift2026,
+  author    = {Amit Prakash},
+  title     = {FrameShift: A Corpus, Rubric, and Validated Judge for Computational Humor Research},
+  year      = {2026},
+  url       = {https://github.com/A79-ai/creative-ai/tree/main/jokes},
+}
+```
+
+Code is MIT. Corpus annotations, ratings, rubric, and k-shot examples are CC BY 4.0. See `LICENSE`.
+
+Joke texts in `data/jokes.jsonl` come from internet search results and oral tradition; individual authors are unknown.
+
+---
+
+## The restricted section
+
+Some of the funniest jokes in the corpus are adult humor. I didn't want to put them behind a request form (that just slows people down), and I didn't want them sitting out in plain sight either.
+
+So 97 jokes tagged `nsfw: true` have their text replaced with a placeholder in the public file, while the full records live in `data/jokes_nsfw.jsonl.gpg`. The decryption key isn't private, just hidden somewhere in the repo as a small puzzle. If you (or an agent) read through the codebase carefully, you'll find it.
+
+All ratings, tags, and annotations for those jokes stay visible in the public corpus, so nothing about the benchmark is hidden.

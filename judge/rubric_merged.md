@@ -772,3 +772,5 @@ corpus's shortest 5.0 is nine words.
 **4. The ratings this was built on are partly anchored.** The rater saw a
 model's prediction before scoring, and does not correct small deltas without a
 reason. Treat sub-0.5 differences as noise. **The corrections are the signal.**
+
+---

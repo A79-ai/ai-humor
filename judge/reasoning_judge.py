@@ -44,7 +44,7 @@ CACHE_DIR  = JUDGE_DIR / "reasoning_judge_cache"
 BOOTSTRAP_N    = 2_000
 BOOTSTRAP_SEED = 0
 
-_MODEL = "claude-sonnet-4-6"
+_MODEL = "claude-sonnet-5-6"
 
 _SYSTEM = """\
 You evaluate whether a candidate's reasoning about a joke shows equivalent comprehension to a reference explanation.
@@ -147,7 +147,10 @@ def judge_one(
         messages=[{"role": "user", "content": msg}],
         timeout=30,
     )
-    raw = resp.content[0].text.strip()
+    text_block = next((b for b in resp.content if hasattr(b, "text")), None)
+    if text_block is None:
+        return {"id": joke_id, "_parse_error": "no text block"}
+    raw = text_block.text.strip()
     if raw.startswith("```"):
         raw = raw.split("```")[1].lstrip("json").strip()
     try:

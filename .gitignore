@@ -1,0 +1,26 @@
+# Decrypted NSFW corpus — keep the .gpg, not the plaintext
+data/jokes_nsfw.jsonl
+data/nsfw_candidates.csv
+
+# API response caches — large, reproducible, not useful to external users
+judge/cache/
+judge/explain_cache/
+judge/codex_explain_cache/
+judge/codex_judge_cache/
+judge/reasoning_judge_cache/
+judge/kernel_gen_cache/
+
+# Eval run outputs
+runs/
+
+# Internal working files
+data/eval_ids.json
+data/journal.jsonl
+data/diag_false_negatives.jsonl
+data/pool_ids.txt
+judge/pool_selections.json
+data/kernel_gen_eval.jsonl
+data/pivot_candidates_raw.txt
+benchmark/__pycache__/
+**/__pycache__/
+*.pyc

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joke Lab — Review</title>
+<style>
+  :root {
+    --paper:#E8E4D9; --card:#F7F5EE; --raised:#FCFBF6; --ink:#26291F;
+    --muted:#6B6A5C; --faint:#A8A38E; --rule:#CDC6AE;
+    --blue:#2B4C5C; --green:#3F6B4F; --red:#8B3A3A;
+    --mono: ui-monospace,"SF Mono","Cascadia Code",Consolas,monospace;
+    --serif: Georgia,"Iowan Old Style","Palatino Linotype",serif;
+  }
+  *{box-sizing:border-box}
+  body{background:var(--paper);color:var(--ink);font-family:var(--serif);
+       margin:0;padding:24px 16px 60px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:720px;margin:0 auto}
+  header{display:flex;justify-content:space-between;align-items:baseline;
+         border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:20px;
+         font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+  .counter{color:var(--muted)}
+  .card{background:var(--card);border:1px solid var(--rule);border-radius:8px;
+        padding:24px;margin-bottom:16px}
+  .joke{font-size:17px;line-height:1.6;white-space:pre-wrap}
+  .src{font-family:var(--mono);font-size:10px;color:var(--faint);
+       letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px}
+  .src a{color:var(--faint)}
+  .label{font-family:var(--mono);font-size:10px;letter-spacing:.1em;
+         text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .scale{display:flex;gap:6px;margin:6px 0 4px}
+  .seg{flex:1;height:44px;border:1px solid var(--rule);background:var(--raised);
+       border-radius:4px;cursor:pointer;font-family:var(--mono);font-size:13px;
+       color:var(--muted);display:flex;align-items:center;justify-content:center}
+  .seg:hover{border-color:var(--ink)}
+  .seg.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .halfrow{display:flex;gap:6px;margin-bottom:10px}
+  .halfrow .seg{height:30px;font-size:11px}
+  .ticks{display:flex;gap:6px;font-family:var(--mono);font-size:8px;
+         letter-spacing:.02em;text-transform:uppercase;color:var(--faint)}
+  .ticks span{flex:1;text-align:center}
+  .reveal{border-left:3px solid var(--blue);background:var(--raised);
+          padding:14px 16px;margin-top:16px;border-radius:0 5px 5px 0}
+  .reveal.agree{border-left-color:var(--green)}
+  .reveal.disagree{border-left-color:var(--red)}
+  .reveal h4{margin:0 0 6px;font-family:var(--mono);font-size:10px;
+             letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+  .reveal.disagree h4{color:var(--red)}
+  .reveal.agree h4{color:var(--green)}
+  .reveal p{margin:0;font-size:13.5px;line-height:1.5;color:var(--muted)}
+  .badge{display:inline-block;font-family:var(--mono);font-size:9px;
+         letter-spacing:.06em;text-transform:uppercase;padding:3px 7px;
+         border-radius:3px;border:1px solid var(--rule);color:var(--muted);
+         margin:8px 5px 0 0}
+  textarea{width:100%;font-family:var(--serif);font-size:14px;padding:10px 12px;
+           border:1px solid var(--rule);border-radius:5px;background:var(--raised);
+           color:var(--ink);min-height:70px;resize:vertical;margin-top:10px}
+  .btn{font-family:var(--mono);font-size:11px;letter-spacing:.08em;
+       text-transform:uppercase;background:var(--blue);color:var(--card);
+       border:none;border-radius:5px;padding:11px 20px;cursor:pointer;margin-top:12px}
+  .btn:hover{background:#4D6E7D}
+  .btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--rule)}
+  .keys{font-family:var(--mono);font-size:10px;color:var(--faint);
+        text-align:center;margin-top:24px;line-height:1.8}
+  .done{text-align:center;padding:60px 20px;font-family:var(--mono);
+        font-size:13px;color:var(--muted)}
+  .hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>Joke Lab — Review</div>
+    <div class="counter" id="counter"></div>
+  </header>
+
+  <div id="main"></div>
+
+  <div class="keys" id="keys">
+    1–5 rate &nbsp;·&nbsp; hold shift for half-points &nbsp;·&nbsp; enter next &nbsp;·&nbsp; s skip
+  </div>
+</div>
+
+<script>
+let queue = [], idx = 0, myRating = null, revealed = null, remaining = 0;
+
+const $ = id => document.getElementById(id);
+
+async function load() {
+  const r = await fetch('/api/batch');
+  const d = await r.json();
+  queue = d.jokes; remaining = d.remaining; idx = 0;
+  render();
+}
+
+function render() {
+  if (idx >= queue.length) {
+    $('main').innerHTML = `<div class="done">Batch complete.<br><br>
+      ${queue.length} reviewed · ${Math.max(0, remaining - queue.length)} still pending<br><br>
+      Run <b>jl stats</b> to see calibration, or <b>jl review</b> again for more.</div>`;
+    $('keys').classList.add('hide');
+    $('counter').textContent = '';
+    return;
+  }
+  const j = queue[idx];
+  myRating = null; revealed = null;
+  $('counter').textContent = `${idx + 1} / ${queue.length}`;
+  $('main').innerHTML = `
+    <div class="card">
+      <div class="src">${j.source || 'unknown'}${j.source_url ? ` · <a href="${j.source_url}" target="_blank">source</a>` : ''}</div>
+      <div class="joke">${escapeHtml(j.text)}</div>
+    </div>
+    <div class="card">
+      <div class="label">Your rating — before you see the judge's</div>
+      <div class="scale" id="scale"></div>
+      <div class="ticks"><span>Inert</span><span>Near miss</span><span>Lands</span><span>Funny</span><span>Exceptional</span></div>
+      <div class="halfrow" id="halfrow"></div>
+      <div id="afterRate"></div>
+    </div>`;
+  buildScale();
+}
+
+function buildScale() {
+  const s = $('scale');
+  s.innerHTML = '';
+  for (let i = 1; i <= 5; i++) {
+    const b = document.createElement('div');
+    b.className = 'seg'; b.textContent = i; b.dataset.v = i;
+    b.onclick = () => setRating(i);
+    s.appendChild(b);
+  }
+  const h = $('halfrow');
+  h.innerHTML = '';
+  [1.5, 2.5, 3.5, 4.5].forEach(v => {
+    const b = document.createElement('div');
+    b.className = 'seg'; b.textContent = v; b.dataset.v = v;
+    b.onclick = () => setRating(v);
+    h.appendChild(b);
+  });
+}
+
+async function setRating(v) {
+  if (revealed) return;
+  myRating = v;
+  document.querySelectorAll('.seg').forEach(s =>
+    s.classList.toggle('on', parseFloat(s.dataset.v) === v));
+  await doReveal();
+}
+
+async function doReveal() {
+  const j = queue[idx];
+  const r = await fetch('/api/reveal/' + j.id);
+  revealed = await r.json();
+  const gap = Math.abs((revealed.predicted_rating ?? 0) - myRating);
+  const cls = gap >= 1 ? 'disagree' : (gap <= 0.5 ? 'agree' : '');
+  const badges = [
+    revealed.predicted_channel ? `channel: ${revealed.predicted_channel}` : null,
+    revealed.predicted_confidence ? `${revealed.predicted_confidence} confidence` : null,
+    ...(revealed.tags || [])
+  ].filter(Boolean).map(b => `<span class="badge">${escapeHtml(b)}</span>`).join('');
+
+  $('afterRate').innerHTML = `
+    <div class="reveal ${cls}">
+      <h4>Judge said ${revealed.predicted_rating} — you said ${myRating}${gap >= 1 ? ' · MISS' : ''}</h4>
+      <p>${escapeHtml(revealed.predicted_reasoning || '')}</p>
+      <div>${badges}</div>
+    </div>
+    ${gap >= 0.5 ? `
+      <div class="label" style="margin-top:16px">Why was it wrong? (this is the training signal)</div>
+      <textarea id="critique" placeholder="One line is plenty…"></textarea>` : ''}
+    <button class="btn" onclick="commit()">${gap >= 0.5 ? 'Save & next' : 'Next'}</button>
+    <button class="btn ghost" onclick="skip()">Skip</button>`;
+  const ta = $('critique');
+  if (ta) ta.focus();
+}
+
+async function commit() {
+  const j = queue[idx];
+  const ta = $('critique');
+  await fetch('/api/rate', {
+    method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({id: j.id, rating: myRating, reasoning: ta ? ta.value.trim() : ''})
+  });
+  idx++; render();
+}
+
+async function skip() {
+  const j = queue[idx];
+  await fetch('/api/skip', {
+    method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({id: j.id})
+  });
+  idx++; render();
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c =>
+    ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'TEXTAREA') {
+    if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) commit();
+    return;
+  }
+  if (e.key >= '1' && e.key <= '5') {
+    setRating(e.shiftKey ? parseFloat(e.key) + 0.5 : parseInt(e.key, 10));
+  } else if (e.key === 'Enter' && revealed) {
+    commit();
+  } else if (e.key === 's') {
+    skip();
+  }
+});
+
+load();
+</script>
+</body>
+</html>

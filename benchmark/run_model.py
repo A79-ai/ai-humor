@@ -1,12 +1,12 @@
-"""Run a model against the FrameShift eval set and report AUC.
+"""Run a model against the FrameShift measurement set and report AUC.
 
-The eval set is 200 jokes (100 found, 100 generated), stratified by rating band,
-frozen in data/eval_ids.json. Ground truth ratings are human-assigned (1–4.5 scale).
-A joke is considered 'funny' at threshold 2.5.
+The measurement set is 100 jokes frozen in data/measurement_set_ids.txt,
+stratified by rating band and generation source. Ground truth ratings are
+human-assigned (1–5 scale). A joke is considered 'funny' at threshold 3.0.
 
 The script uses the same system prompt as the FrameShift judge — it measures
-whether a model can apply the rubric accurately. Run different Anthropic models
-to see which achieves the best AUC.
+whether a model can apply the rubric accurately. Run different models to see
+which achieves the best AUC.
 
 Usage:
     python run_model.py --model claude-haiku-5-5 --api-key sk-ant-...
@@ -92,19 +92,32 @@ def _load_nsfw_texts(data_dir: Path) -> dict[str, str]:
         return {}
 
 
-def load_jokes(split: str | None = "test") -> list[dict]:
+def load_jokes(split: str | None = "measurement") -> list[dict]:
     """Load jokes from jokes.jsonl.
 
-    split: "test" | "train" | None (all jokes with a rating)
+    split: "measurement" (default, 100-joke measurement set from measurement_set_ids.txt)
+           | "train" | "all" (all jokes with a rating)
     """
+    if split == "measurement":
+        with open(DATA / "measurement_set_ids.txt", encoding="utf-8") as f:
+            allowed = {line.strip() for line in f if line.strip()}
+    elif split == "train":
+        allowed = None  # will filter by split field below
+    else:
+        allowed = None
+
     jokes = {}
     with open(DATA / "jokes.jsonl", encoding="utf-8") as f:
         for line in f:
             j = json.loads(line)
             if j.get("rating") is None:
                 continue
-            if split is not None and j.get("split") != split:
-                continue
+            if split == "measurement":
+                if j["id"] not in allowed:
+                    continue
+            elif split == "train":
+                if j.get("split") != "train":
+                    continue
             jokes[j["id"]] = {"id": j["id"], "text": j["text"], "rating": j["rating"], "split": j.get("split")}
 
     # Fill in redacted NSFW joke texts
@@ -271,15 +284,15 @@ def main() -> None:
                     help="Anthropic model ID (default: claude-haiku-5-5)")
     ap.add_argument("--api-key", help="Anthropic API key (or set ANTHROPIC_API_KEY)")
     ap.add_argument("--workers", type=int, default=8)
-    ap.add_argument("--threshold", type=float, default=2.5,
-                    help="Binary classification threshold (default: 2.5)")
+    ap.add_argument("--threshold", type=float, default=3.0,
+                    help="Binary classification threshold (default: 3.0)")
     ap.add_argument("--out", type=Path, help="Output file (default: results/{model}_{ts}.json)")
     ap.add_argument("--effort", choices=["low", "medium", "high"],
                     help="Claude 5.x thinking effort (default: model default). Has no effect on 4.x models.")
     ap.add_argument("--simple-baseline", action="store_true",
                     help="Skip the rubric; use a minimal 'rate this joke 1-5' prompt instead.")
-    ap.add_argument("--split", choices=["test", "train", "all"], default="test",
-                    help="Which split to evaluate: test (default, 200 held-out), train (714), all (914).")
+    ap.add_argument("--split", choices=["measurement", "train", "all"], default="measurement",
+                    help="Which split to evaluate: measurement (default, 100-joke measurement set), train, all.")
     args = ap.parse_args()
 
     api_key = args.api_key or os.environ.get("ANTHROPIC_API_KEY")
@@ -339,8 +352,8 @@ def main() -> None:
     client = _judge.anthropic.Anthropic(api_key=api_key)
 
     split_arg = None if args.split == "all" else args.split
-    jokes = load_jokes(split=split_arg)
-    split_label = f"{args.split} split ({len(jokes)} jokes)"
+    jokes = load_jokes(split=split_arg if split_arg else "measurement")
+    split_label = f"{args.split} ({len(jokes)} jokes)"
     print(f"Split:     {split_label}")
     print(f"Model:     {args.model}" + (f" (effort={args.effort})" if args.effort else ""))
     print(f"Threshold: {args.threshold}\n")
@@ -355,7 +368,7 @@ def main() -> None:
     print(f"\n{'='*50}")
     print(f"Model:       {args.model}{mode_label}")
     print(f"Split:       {args.split} ({len(jokes)} jokes)")
-    print(f"AUC:         {m.get('auc', 'n/a')}  (reference: 0.820 on test split, claude-sonnet-4-6 + full rubric)")
+    print(f"AUC:         {m.get('auc', 'n/a')}  (reference: 0.842 on measurement set, claude-sonnet-4-6 + full rubric)")
     print(f"Spearman r:  {m.get('spearman_r', 'n/a')}")
     print(f"Accuracy:    {m.get('accuracy', 'n/a')}  at threshold {args.threshold}")
     print(f"Errors:      {m.get('n_errors', 0)}/{len(jokes)}")

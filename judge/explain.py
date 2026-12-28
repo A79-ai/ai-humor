@@ -34,7 +34,7 @@ import anthropic
 JUDGE_DIR = pathlib.Path(__file__).parent
 CACHE_DIR  = JUDGE_DIR / "explain_cache"
 
-_SYSTEM = """\
+_SYSTEM_BASE = """\
 You analyze jokes to identify their mechanical structure. You are not grading them — only describing how they work.
 
 For each joke, produce four fields:
@@ -49,11 +49,25 @@ Rules:
 - No praise words: clever, brilliant, satisfying, earned, subverts.
 - No filler: plants, resonates, hinges on, plays on, escalation, menace, undercuts.
 - No em-dashes.
-- Low-rated jokes exist in the dataset. Describe what fails, not what almost works.
+- Describe what fails, not what almost works.
 
 Respond with ONLY a JSON object:
 {"belief": "...", "pivot": "...", "verdict": "...", "craft": ""}
 """
+
+_EXAMPLE_SEP = "\n---\n"
+
+
+def _build_system(pool_examples: list[str] | None) -> str:
+    if not pool_examples:
+        return _SYSTEM_BASE
+    # Strip the score line from each example (model shouldn't see the rating)
+    cleaned = []
+    for ex in pool_examples:
+        lines = [l for l in ex.splitlines() if not l.strip().startswith("score:")]
+        cleaned.append("\n".join(lines))
+    shots = _EXAMPLE_SEP.join(cleaned)
+    return _SYSTEM_BASE + f"\n---\nExamples:\n\n{shots}\n---\n"
 
 
 def _user_msg(j: dict) -> str:
@@ -65,8 +79,8 @@ def _cache_path(model: str, system: str, user_msg: str) -> pathlib.Path:
     return CACHE_DIR / f"{key}.json"
 
 
-def _load_cache(model: str, user_msg: str) -> dict | None:
-    p = _cache_path(model, _SYSTEM, user_msg)
+def _load_cache(model: str, system: str, user_msg: str) -> dict | None:
+    p = _cache_path(model, system, user_msg)
     if p.exists():
         try:
             return json.loads(p.read_text(encoding="utf-8"))
@@ -75,27 +89,35 @@ def _load_cache(model: str, user_msg: str) -> dict | None:
     return None
 
 
-def _save_cache(model: str, user_msg: str, result: dict) -> None:
+def _save_cache(model: str, system: str, user_msg: str, result: dict) -> None:
     CACHE_DIR.mkdir(exist_ok=True)
-    _cache_path(model, _SYSTEM, user_msg).write_text(
+    _cache_path(model, system, user_msg).write_text(
         json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8"
     )
 
 
-def explain_one(client: anthropic.Anthropic, j: dict, model: str) -> dict:
+def explain_one(
+    client: anthropic.Anthropic,
+    j: dict,
+    model: str,
+    system: str,
+) -> dict:
     msg_text = _user_msg(j)
-    cached = _load_cache(model, msg_text)
+    cached = _load_cache(model, system, msg_text)
     if cached:
         return {**cached, "_cached": True}
 
     resp = client.messages.create(
         model=model,
-        max_tokens=300,
-        system=_SYSTEM,
+        max_tokens=2000,
+        system=[{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
         messages=[{"role": "user", "content": msg_text}],
-        timeout=30,
+        timeout=60,
     )
-    raw = resp.content[0].text.strip()
+    text_block = next((b for b in resp.content if hasattr(b, "text")), None)
+    if text_block is None:
+        raise ValueError(f"No text block in response for {j['id']}")
+    raw = text_block.text.strip()
     if raw.startswith("```"):
         raw = raw.split("```")[1].lstrip("json").strip()
     try:
@@ -115,7 +137,7 @@ def explain_one(client: anthropic.Anthropic, j: dict, model: str) -> dict:
         },
     }
     if "_parse_error" not in parsed:
-        _save_cache(model, msg_text, result)
+        _save_cache(model, system, msg_text, result)
     return result
 
 
@@ -125,7 +147,9 @@ def main() -> None:
     ap.add_argument("--out",             type=pathlib.Path, required=True)
     ap.add_argument("--measurement-set", type=pathlib.Path, default=None,
                     help="Restrict to measurement set IDs (recommended)")
-    ap.add_argument("--model",           default="claude-sonnet-4-6")
+    ap.add_argument("--pool-examples",   type=pathlib.Path, default=None,
+                    help="pool_selections.json — k-shot examples per joke")
+    ap.add_argument("--model",           default="claude-sonnet-5-6")
     ap.add_argument("--limit",           type=int, default=None)
     ap.add_argument("--workers",         type=int, default=6)
     ap.add_argument("--dry-run",         action="store_true")
@@ -142,10 +166,18 @@ def main() -> None:
     if args.limit:
         targets = targets[:args.limit]
 
+    # Load pool examples if provided
+    pool_sel: dict[str, list[str]] = {}
+    if args.pool_examples and args.pool_examples.exists():
+        raw_sel = json.loads(args.pool_examples.read_text(encoding="utf-8"))
+        pool_sel = {jid: entry["examples"] for jid, entry in raw_sel.items()}
+
     n = len(targets)
-    # Estimate: ~200 input + 80 output tokens per joke at $3/$15 per MTok
-    est = n * (200 * 3 + 80 * 15) / 1_000_000
-    print(f"Explain task | model={args.model} | jokes={n} | est cost=${est:.2f}")
+    # With pool examples: ~2500 input + 120 output; without: ~300 + 120
+    input_est = 2500 if pool_sel else 300
+    est = n * (input_est * 3 + 120 * 15) / 1_000_000
+    kshot_note = f" (k={len(next(iter(pool_sel.values())))} pool examples)" if pool_sel else " (zero-shot)"
+    print(f"Explain task | model={args.model} | jokes={n} | est cost=${est:.2f}{kshot_note}")
 
     if args.dry_run:
         print("(dry run)")
@@ -160,8 +192,9 @@ def main() -> None:
 
     def handle(j: dict) -> None:
         nonlocal total_in, total_out, cache_hits, errors, counter
+        system = _build_system(pool_sel.get(j["id"]))
         try:
-            r = explain_one(client, j, args.model)
+            r = explain_one(client, j, args.model, system)
             with _lock:
                 counter += 1
                 results[j["id"]] = r
@@ -186,7 +219,7 @@ def main() -> None:
                 time.sleep(0.2)
     else:
         with ThreadPoolExecutor(max_workers=args.workers) as pool:
-            futs = {pool.submit(explain_one, client, j, args.model): j for j in targets}
+            futs = {pool.submit(explain_one, client, j, args.model, _build_system(pool_sel.get(j["id"]))): j for j in targets}
             for fut in as_completed(futs):
                 j = futs[fut]
                 try:

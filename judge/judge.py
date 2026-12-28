@@ -507,7 +507,7 @@ OUTPUT FORMAT REMINDER: Your entire response must be a single JSON object. Start
 # File cache
 # ---------------------------------------------------------------------------
 
-_MODEL = "claude-sonnet-4-6"
+_MODEL = "claude-sonnet-5-6"
 
 
 def _cache_path(joke_id: str, user_msg: str) -> Path:
@@ -551,10 +551,15 @@ def _single_api_call(
     temperature: float,
 ) -> dict:
     """Make one API call and return a result dict (no caching)."""
+    # Claude 5.x+ models: no temperature, and extended thinking needs more tokens
+    parts = _MODEL.split("-")
+    major = next((int(p) for p in parts if p.isdigit()), 0)
+    max_tokens = 4000 if major >= 5 else 1200
+    kwargs: dict = {"model": _MODEL, "max_tokens": max_tokens}
+    if major < 5:
+        kwargs["temperature"] = temperature
     response = client.messages.create(
-        model=_MODEL,
-        max_tokens=1200,
-        temperature=temperature,
+        **kwargs,
         system=[
             {
                 "type": "text",
@@ -565,7 +570,10 @@ def _single_api_call(
         messages=[{"role": "user", "content": user_msg}],
     )
 
-    raw = response.content[0].text.strip()
+    text_block = next((b for b in response.content if hasattr(b, "text")), None)
+    if text_block is None:
+        raise ValueError(f"No text block in response for {joke_id}")
+    raw = text_block.text.strip()
     # Strip accidental markdown fences
     if raw.startswith("```"):
         parts = raw.split("```")
@@ -661,10 +669,16 @@ def estimate_cost(usage: dict) -> float:
 # ---------------------------------------------------------------------------
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Score jokes with Claude Sonnet")
+    global _MODEL  # declared first so the assignment below is valid
+
+    ap = argparse.ArgumentParser(description="Score jokes with a Claude model")
     ap.add_argument("--data", type=Path, required=True, help="Path to jokes.jsonl")
     ap.add_argument("--out", type=Path, default=JUDGE_DIR / "scores.jsonl",
                     help="Output JSONL path (default: judge/scores.jsonl)")
+    ap.add_argument("--model", type=str, default=None,
+                    help="Model to use (default: claude-sonnet-4-6)")
+    ap.add_argument("--measurement-set", type=Path, default=None,
+                    help="Text file of joke IDs to score (one per line). Default: all jokes.")
     ap.add_argument("--limit", type=int, default=None,
                     help="Score only N jokes (for cost testing)")
     ap.add_argument("--api-key", type=str, default=None,
@@ -683,12 +697,31 @@ def main() -> None:
                     help="Print what would be scored without calling the API")
     args = ap.parse_args()
 
+    if args.model:
+        _MODEL = args.model
+
+    _REDACTED = "[Restricted — decrypt data/jokes_nsfw.jsonl.gpg]"
+
     # Load corpus
     records = [
         json.loads(l)
         for l in args.data.read_text(encoding="utf-8").splitlines()
         if l.strip()
     ]
+
+    # Skip NSFW jokes whose text is redacted in the public corpus.
+    # To include them: decrypt data/jokes_nsfw.jsonl.gpg (see README) and place
+    # jokes_nsfw.jsonl in the same directory, then merge texts manually.
+    redacted = [r for r in records if r.get("text") == _REDACTED]
+    if redacted:
+        print(f"Skipping {len(redacted)} NSFW jokes with redacted text (decrypt jokes_nsfw.jsonl.gpg to include them)")
+        records = [r for r in records if r.get("text") != _REDACTED]
+
+    # Filter to measurement set if provided
+    if args.measurement_set:
+        mset_ids = set(args.measurement_set.read_text(encoding="utf-8").split())
+        records = [r for r in records if r["id"] in mset_ids]
+        print(f"Measurement set filter: {len(records)} jokes")
 
     excluded = [r for r in records if r.get("in_judge_prompt") and not args.include_in_prompt]
     to_score = [r for r in records if not r.get("in_judge_prompt") or args.include_in_prompt]

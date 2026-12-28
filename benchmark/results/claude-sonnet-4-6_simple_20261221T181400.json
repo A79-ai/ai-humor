@@ -1,0 +1,1417 @@
+{
+  "model": "claude-sonnet-4-6",
+  "effort": null,
+  "simple_baseline": true,
+  "timestamp": "20261221T181400",
+  "metrics": {
+    "n": 200,
+    "n_errors": 0,
+    "threshold": 2.5,
+    "auc": 0.6283,
+    "spearman_r": 0.2452,
+    "accuracy": 0.82
+  },
+  "elapsed_seconds": 17.7,
+  "results": [
+    {
+      "id": "j033",
+      "text": "Three nuns die and reach the pearly gates. St. Peter asks each a Bible question. The first two answer easy factual questions correctly and pass. The third is asked an unanswerable one \u2014 Eve's first words to Adam \u2014 and after struggling, mutters to herself, 'ooh, that's a hard one.' Bells ring; she passes too.",
+      "human_rating": 4,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j042",
+      "text": "An orchestra musician survives the electric chair three times. Asked how, he says: what can I say, I'm just a really bad conductor.",
+      "human_rating": 3.5,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j002",
+      "text": "It was getting crowded in heaven, so Saint Peter decided that for one day he would only let in people who could make him laugh.\n\nThe first man steps up. \"How did you die?\" Saint Peter asks. \"I'd suspected my wife was cheating on me for months, so today I came home early. I searched the whole apartment and found nobody. Then I went out onto the balcony - we live on the 25th floor - and there he was, hanging by his fingertips from the ledge. So I got a hammer and smashed his fingers until he let go. He fell twenty-five floors and landed in the bushes, and he was still moving. So I went inside, dragged the refrigerator out onto the balcony, and pushed it over the edge on top of him. The strain of it gave me a massive heart attack, and here I am.\" Saint Peter lets him in.\n\nThe second man steps up. \"How did you die?\" \"You are not going to believe this. I was doing my aerobics out on my balcony on the 26th floor, and I lost my balance and went straight over the rail. I managed to catch hold of the balcony below - and then some lunatic comes out with a hammer and starts smashing my fingers. I fell twenty-five floors, and by some miracle I landed in the bushes and survived. And then he dropped a refrigerator on me.\" Saint Peter laughs out loud and lets him in.\n\nThe third man steps up. \"How did you die?\" he asks. The man says: \"Well, I was hiding naked inside a refrigerator...\"",
+      "human_rating": 5.0,
+      "predicted_score": 4.6,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j007",
+      "text": "A jeweler's shop window is smashed. A witness says it was the jeweler's own son. The son explains he broke it because he'd locked his keys inside and didn't want to wake his dad at 2am.",
+      "human_rating": 2.5,
+      "predicted_score": 1.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j012",
+      "text": "My friend Tony told me never to spell his name backwards. I said, 'y not?'",
+      "human_rating": 2,
+      "predicted_score": 3.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j032",
+      "text": "An 80-year-old man buys cowboy boots, wears them home, and repeatedly asks his wife if she notices anything different \u2014 including once stripped naked except for the boots. Unimpressed, she notes he looks 'the exact same... hanging completely limp.' He claims it's 'admiring my new boots.' She replies: 'You should have bought a hat.'",
+      "human_rating": 4,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j029",
+      "text": "A wife fakes a note saying she's leaving her husband, hides under the bed to watch his reaction. He finds it, appears thrilled, makes a fake call to a mistress inviting her over. He leaves. Crushed, the wife reads what he wrote at the bottom: 'I can see your feet sticking out from under the bed. I went to the bakery to buy some bread. Stop being crazy and put the kettle on.'",
+      "human_rating": 2.5,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j026",
+      "text": "What's the difference between a black-eyed pea and a chickpea? Black-eyed peas can sing us a song, but chickpea can only hum us (hummus) one.",
+      "human_rating": 2.5,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j047",
+      "text": "My psychiatrist told me to write letters to people who have hurt me, and then burn them. I asked what I should do with the letter afterwards.",
+      "human_rating": 3.5,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j045",
+      "text": "There was a Roman emperor who never aged past 19. His name was Constanteen.",
+      "human_rating": 2.5,
+      "predicted_score": 3.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j054",
+      "text": "Somebody left a compliment on my parking skills today. It read: parking fine.",
+      "human_rating": 2.0,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j060",
+      "text": "Light travels faster than sound. This is why some people appear bright until you hear them speak.",
+      "human_rating": 2.75,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j063",
+      "text": "I told my wife she was drawing her eyebrows too high. She looked surprised.",
+      "human_rating": 3,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j059",
+      "text": "Did you know that french fries are not cooked in France......they are cooked in grease (Greece).",
+      "human_rating": 2.5,
+      "predicted_score": 3.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j073",
+      "text": "An evangelist heals two men behind a curtain - Fred who can't walk, Patrick who stutters. He calls for Fred to throw his crutches over. They fly over. 'Praise the lord! Patrick, say something!' 'F-f-fred f-f-fell down.'",
+      "human_rating": 3,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j058",
+      "text": "Did you know that toasters were the first pop-up notifications?",
+      "human_rating": 2.5,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j090",
+      "text": "At parent-teacher night the teacher said my son's homework had improved enormously. I said thank you. She said, 'That's what I was afraid of.'",
+      "human_rating": 3.0,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j084",
+      "text": "At my school reunion I said I managed an international team. Then the preschool called: France had bitten Canada over a crayon.",
+      "human_rating": 2.5,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j101",
+      "text": "My daughter came home crying after failing her driving test. I told her the car could be repaired. She asked, 'Which one?'",
+      "human_rating": 2.5,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j100",
+      "text": "Claire asked me to recommend her for promotion. I told the board she was irreplaceable in her current role. They agreed.",
+      "human_rating": 2.5,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j095",
+      "text": "I asked a genie to make my ex miss me. He moved her rifle sight two inches to the left.",
+      "human_rating": 2.75,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j085",
+      "text": "The company laid off half the staff. Survivors hugged; Martin was inconsolable. 'Why are you taking this harder than the people who were fired?' 'They skipped my name.'",
+      "human_rating": 1.5,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j102",
+      "text": "I asked three exes why they left me. One said selfish, one said controlling, the third asked how I got into her house.",
+      "human_rating": 3.0,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j103",
+      "text": "I once asked a girl out and she turned me down. Said I had a face like the back of a boat. I didn't get upset. Didn't say anything. I just gave her a very stern look.",
+      "human_rating": 3,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j105",
+      "text": "A German reserves a forward-facing train seat and is given a reverse one. After a nauseating journey his friend asks why he didn't ask the passenger opposite to swap. 'I would have, but the seat across from me was empty.'",
+      "human_rating": 3,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j112",
+      "text": "Before surgery the anesthetist told me to count backwards from ten. I made it to seven. He made it to six.",
+      "human_rating": 1.5,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j109",
+      "text": "My editor said the appendix had to go. I woke up with three small incisions and a much tighter second draft.",
+      "human_rating": 2.5,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j113",
+      "text": "After Mass the priest asked me to stop calling him Father. My mother whispered, 'Not in public.'",
+      "human_rating": 3.0,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j119",
+      "text": "After the accident Harold stood beside the body. 'She was with me through every crisis, knew all my secrets, and took me places my wife never would.' His wife whispered, 'You never talked about me like that.' The tow-truck driver asked whether he wanted the plates back.",
+      "human_rating": 2.5,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j121",
+      "text": "At the wedding reception, Marcus wrapped his arms around Lena from behind and lifted her off the floor while she gasped and kicked. The DJ yelled, 'Give them some room!' A piece of steak landed in the punch bowl.",
+      "human_rating": 1.5,
+      "predicted_score": 3.7,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j123",
+      "text": "After the wedding, a man took my arm and had me copy his heel-to-toe steps across the car park. I smiled. 'Do you teach all your dates to dance?' 'Only the ones who hit my patrol car.'",
+      "human_rating": 2.5,
+      "predicted_score": 3.7,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j125",
+      "text": "At my husband's funeral, I called him the love of my life and cried until I could barely speak. From inside the coffin he whispered, 'Save the good tears - the insurance investigator's stuck in traffic.'",
+      "human_rating": 2.25,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j126",
+      "text": "I whispered my darkest sin through the confessional screen. The priest said, 'Again, please. The premium subscribers hate muffled audio.'",
+      "human_rating": 2.5,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j140",
+      "text": "Why did the pilot turn his plane into pens, pencils and a ruler? Because to refuel it needed to be stationery.",
+      "human_rating": 2.0,
+      "predicted_score": 3.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j129",
+      "text": "At the horror-film audition, Nina fought a masked man, screamed for the police, and brought the judges to their feet. Her scene partner ran in late, carrying the prop knife. The masked man got the part.",
+      "human_rating": 2.5,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j178",
+      "text": "Why do flamingos lift one leg? If they lifted both, they'd fall.",
+      "human_rating": 2.5,
+      "predicted_score": 3.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j151",
+      "text": "What did the French man say to the attractive teletubby? Oo..lala...",
+      "human_rating": 1.5,
+      "predicted_score": 2.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j189",
+      "text": "How do you make the number one disappear? Add a g and it's gone.",
+      "human_rating": 2.75,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j144",
+      "text": "What does a house wear for prom night? Address.",
+      "human_rating": 2.0,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j158",
+      "text": "How does Popeye stop his penis going rusty? He sticks it in Olive Oyl.",
+      "human_rating": 3.0,
+      "predicted_score": 3.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j195",
+      "text": "Did you hear about the woman in Brazil wrongly convicted of having an abortion? It was a miscarriage of justice.",
+      "human_rating": 2.75,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j127",
+      "text": "During the spelling test, Mrs. Green paced between our desks, glancing at everyone's answers. When the principal walked in, she covered her paper. He moved her desk to the front row and phoned her mother.",
+      "human_rating": 2.75,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j206",
+      "text": "The insurance rep told the amputee the new prosthetic would cost an arm and a leg. 'I know,' he said. 'That's actually how I lost the first ones.'",
+      "human_rating": 2.0,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j190",
+      "text": "What do you call two guys hanging out above a window? Kurt & Rod.",
+      "human_rating": 2.25,
+      "predicted_score": 2.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j208",
+      "text": "Boss got quiet when the farmhand said the old mule kicked the bucket. Then he saw the actual bucket, dented, feed all over the floor, and the mule looking real pleased with itself.",
+      "human_rating": 2.0,
+      "predicted_score": 3.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j210",
+      "text": "Everyone at the office party kept telling Dave to spill the beans. So he did - knocked the whole chili tray off the buffet. Never got invited to catering again.",
+      "human_rating": 1.5,
+      "predicted_score": 2.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j218",
+      "text": "I told my manager I'd been carrying the team and deserved a raise. She glanced at my chiropractor bills on the expense report and said maybe that's literally the problem.",
+      "human_rating": 2.5,
+      "predicted_score": 3.7,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j216",
+      "text": "The adjuster said the new prosthetics would cost an arm and a leg. He just nodded. 'Tracks. Same forklift.'",
+      "human_rating": 2.5,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j207",
+      "text": "When the doctor gave my uncle six months to live, he said, 'Perfect - that's exactly enough time to finally beat my brother at fantasy football.'",
+      "human_rating": 2.5,
+      "predicted_score": 3.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j223",
+      "text": "Our PM said the roadmap was 'directionally correct.' Then the compass in the conference room fell off the wall, and nobody moved to pick it up.",
+      "human_rating": 2.0,
+      "predicted_score": 3.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j228",
+      "text": "What would you call a diving dog? Scuba-doo.",
+      "human_rating": 2.0,
+      "predicted_score": 3.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j230",
+      "text": "Why are astronomers bad at eye contact? They tend to stare into space.",
+      "human_rating": 2.5,
+      "predicted_score": 3.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j233",
+      "text": "Why was the last season of The Office less popular? The cast was Carell-less.",
+      "human_rating": 2.5,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j238",
+      "text": "Working at the job centre has to be a tense job: knowing that if you get fired, you still have to come in the next day.",
+      "human_rating": 3.0,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j235",
+      "text": "I started dating a zookeeper, but it turned out he was a cheetah.",
+      "human_rating": 2.75,
+      "predicted_score": 3.7,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j236",
+      "text": "I tried to steal spaghetti from the shop, but the female guard saw me and I couldn't get pasta.",
+      "human_rating": 2.75,
+      "predicted_score": 3.7,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j245",
+      "text": "A woman gets on a bus with her baby. The driver says, 'Ugh, that's the ugliest baby I've ever seen!' She storms to the back, fuming, and tells a man next to her, 'The driver just insulted me!' He says, 'You go right up there and tell him off - go on, I'll hold your monkey for you.'",
+      "human_rating": 2.75,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j250",
+      "text": "An Alsatian went to a telegram office, took out a blank form, and wrote: 'Woof. Woof. Woof. Woof. Woof. Woof. Woof. Woof. Woof.' The clerk examined the paper and politely told the dog: 'There are only nine words here. You could send another Woof for the same price.' 'But,' the dog replied, 'that would make no sense at all.'",
+      "human_rating": 2.25,
+      "predicted_score": 3.4,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j254",
+      "text": "A physicist and an economist are being chased by a cheetah. The physicist does a quick calculation: 'Top speed of a cheetah is about 70 miles an hour. Top human sprint speed is under 30 - we can't possibly outrun it.' The economist, already sprinting past him: 'I don't need to outrun the cheetah. I need to outrun you.'",
+      "human_rating": 3.0,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j253",
+      "text": "At the parade, the Colonel asks: 'What's wrong with Sergeant Jones' platoon, they're all twitching?' Major: 'There seems to be a weasel chomping on his privates, sir.'",
+      "human_rating": 1.75,
+      "predicted_score": 3.7,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j258",
+      "text": "A cop pulled me over for running a stop sign. He said, 'Didn't you see the stop sign?' I said, 'Yeah, but I don't believe everything I read.'",
+      "human_rating": 2.75,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j260",
+      "text": "I broke a mirror in my house, and you're supposed to get seven years bad luck, but my lawyer thinks he can get me five.",
+      "human_rating": 3.25,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j263",
+      "text": "My girlfriend woke me up the other night and asked, 'If you could tell exactly when and how you were going to die, would you want to know?' I said, 'Heck no, why?' 'Doesn't matter, just go back to sleep.'",
+      "human_rating": 3.25,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j259",
+      "text": "I don't walk my dog anymore. I walked him all at once.",
+      "human_rating": 2.75,
+      "predicted_score": 3.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j268",
+      "text": "What did the buffalo say to his son when he dropped him off at school? Bye, son.",
+      "human_rating": 2.5,
+      "predicted_score": 3.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j265",
+      "text": "Dogs can't operate MRI machines. But cats can.",
+      "human_rating": 3.0,
+      "predicted_score": 3.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j281",
+      "text": "As a child I had a medical condition that meant I had to eat soil three times a day to survive... lucky my older brother told me about it really.",
+      "human_rating": 3.0,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j276",
+      "text": "My other grandfather was a peeping tom, he used to drill holes in the floor and spy on the people in the flat below. He died recently but I kind of like thinking about him up there somewhere... looking down on us.",
+      "human_rating": 2.75,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j303",
+      "text": "Four Catholic ladies are discussing how important their children are. The first: 'My son is a priest - everyone calls him Father.' The second: 'My son is a Bishop - people say Your Grace.' The third: 'My son is a cardinal - people say Your Eminence.' The fourth sips her coffee in silence, then replies: 'My son is an intimidating drug dealer. Whenever he walks into a room, people say, Oh, Jesus!'",
+      "human_rating": 3.0,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j314",
+      "text": "My sound engineer edits novels on weekends. His main note: turn down the volume.",
+      "human_rating": 2.5,
+      "predicted_score": 3.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j302",
+      "text": "Four Catholic ladies are discussing how important their children are. The first: 'My son is a priest. When he walks into a room, everyone calls him Father.' The second: 'My son is a Bishop. Whenever he walks into a room, people say, Your Grace.' The third, smugly: 'Not to put you down, but my son is a cardinal. Whenever he walks into a room, people say, Your Eminence.' The fourth sips her coffee in silence. The others give her a subtle 'Well...?' She replies: 'My son is a charismatic, 6'2\", hard-bodied male stripper. Whenever he walks into a room, people say, My God.'",
+      "human_rating": 3.25,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j269",
+      "text": "'I'm sorry sir, your dad was pronounced dead.' 'Oh no... all these years I've been pronouncing it as dad.'",
+      "human_rating": 2.5,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j309",
+      "text": "A meteorologist opened a bar called Low Pressure. Nobody feels pushed to order.",
+      "human_rating": 2.0,
+      "predicted_score": 3.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j307",
+      "text": "My dentist joined a rock band. Naturally, he handles the bridge.",
+      "human_rating": 2.5,
+      "predicted_score": 3.7,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j317",
+      "text": "The locksmith became a pianist. He charges extra for key changes.",
+      "human_rating": 2.5,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j339",
+      "text": "The bank says my balance is outstanding. Nice to get praise during collections.",
+      "human_rating": 2.75,
+      "predicted_score": 3.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j327",
+      "text": "The landlord said the building had a lot of character. I thought he meant the brickwork. Then the upstairs neighbor introduced himself.",
+      "human_rating": 2.75,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j325",
+      "text": "The optometrist said my vision had improved dramatically. Then I noticed she\u2019d moved the chart closer.",
+      "human_rating": 2.75,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j322",
+      "text": "My doctor said my memory test went perfectly. Apparently I\u2019ve passed it four times this month.",
+      "human_rating": 2.5,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j334",
+      "text": "My trainer said my mile time improved by two minutes. Then I noticed the treadmill had switched to kilometers.",
+      "human_rating": 2.75,
+      "predicted_score": 3.7,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j323",
+      "text": "My driving instructor says I have excellent awareness: \u201cYou notice every pedestrian. Eventually.\u201d",
+      "human_rating": 2.75,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j345",
+      "text": "My dentist says I grind at night. I told him that\u2019s when I get most of my work done.",
+      "human_rating": 2.75,
+      "predicted_score": 3.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j346",
+      "text": "My therapist says I\u2019m projecting. I think she\u2019s just jealous of my home theater.",
+      "human_rating": 2.5,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j366",
+      "text": "The marriage counselor asked us to communicate without blame, so now we only say, \u201cMistakes were made.\u201d",
+      "human_rating": 2.75,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j383",
+      "text": "The dentist said, \u201cYou'll feel a little pressure.\u201d The assistant braced my chair against the wall.",
+      "human_rating": 2.75,
+      "predicted_score": 3.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j375",
+      "text": "My smart fridge doesn't lock me out at midnight. It just turns the light off while I make my decision.",
+      "human_rating": 2.5,
+      "predicted_score": 3.7,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j381",
+      "text": "I bought an automatic feeder so the cat would stop waking me at five. Now the feeder wakes me at five when the cat attacks it.",
+      "human_rating": 2.75,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j347",
+      "text": "My eye doctor says I have a bright future. He was shining a flashlight into my eyes.",
+      "human_rating": 2.75,
+      "predicted_score": 2.5,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j357",
+      "text": "The roofer said the storm damage was cosmetic. He took the measurements from my living room.",
+      "human_rating": 2.75,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j391",
+      "text": "My health app told me to set an achievable goal. I changed \u201c10,000 steps\u201d to \u201cfind the charger.\u201d",
+      "human_rating": 2.75,
+      "predicted_score": 3.7,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j384",
+      "text": "I bought a standing desk. Now I procrastinate vertically.",
+      "human_rating": 2.5,
+      "predicted_score": 3.7,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j419",
+      "text": "My dad says this family has no secrets, so he needs my phone password. He turns his own screen face-down before asking.",
+      "human_rating": 2.5,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j422",
+      "text": "My dentist says I really need to cut down on sugar. Then he looked at the treatment plan and added, \u201cNot all at once.\u201d",
+      "human_rating": 2.5,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j416",
+      "text": "The teacher told my son to show his work on the math test. He stapled the group chat to it.",
+      "human_rating": 2.5,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j406",
+      "text": "My friend's been talking to me a bunch about his weightlifting accident. He really had so much to get off his chest.",
+      "human_rating": 2.5,
+      "predicted_score": 3.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j407",
+      "text": "Weightlifting really changed my life. I dropped 50 pounds... straight on my foot, and I can barely walk now.",
+      "human_rating": 2.75,
+      "predicted_score": 3.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j396",
+      "text": "Our startup says failure is part of the process. We've missed payroll three times, so the process is apparently mature.",
+      "human_rating": 2.5,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j425",
+      "text": "HR opened layoffs with \u201cPeople are our greatest asset.\u201d Security collected the laptops before we left the room.",
+      "human_rating": 2.25,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j427",
+      "text": "We didn't get raises this year, but HR unveiled a new benefit: unlimited overtime.",
+      "human_rating": 2.25,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j426",
+      "text": "My landlord said he knows exactly how stressful eviction is. Then he asked for a five-star review of the move-out portal.",
+      "human_rating": 2.5,
+      "predicted_score": 3.7,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j439",
+      "text": "The keynote speaker on financial independence finished with, \u201cNever depend on anyone.\u201d Then he asked the organizer to hold his check until Friday.",
+      "human_rating": 2.5,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j456",
+      "text": "My dad says college rankings are meaningless. Please stop calling it \u201cState\u201d; he paid for the word \u201cUniversity.\u201d",
+      "human_rating": 2.5,
+      "predicted_score": 3.7,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j446",
+      "text": "I'm deleting social media because it doesn't control me. I'm waiting until the announcement hits 500 likes.",
+      "human_rating": 2.5,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j447",
+      "text": "Our new company value is SPEAK UP. The complaint form requires your manager's approval before submission.",
+      "human_rating": 2.5,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j433",
+      "text": "I told my son cheating is never acceptable. Then our team scored off a handball and I said, \u201cWell, if the ref didn't see it...\u201d",
+      "human_rating": 2.5,
+      "predicted_score": 3.7,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j457",
+      "text": "My mother says all she wants is for me to be happy. She emailed a spreadsheet of careers that qualify.",
+      "human_rating": 2.5,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j468",
+      "text": "Cybersecurity told us never to reuse passwords. I now forget a different one on every website.",
+      "human_rating": 2.75,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j470",
+      "text": "An accidental price drop doubled our sales. Finance called it a loss; Marketing asked to make it permanent.",
+      "human_rating": 2.5,
+      "predicted_score": 3.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j471",
+      "text": "The restaurant got a one-star review that said, \u201cToo much food.\u201d The chef framed it; the accountant called a meeting.",
+      "human_rating": 2.75,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j460",
+      "text": "Dave covered one shift for me last March. According to Dave, I'm now on a payment plan.",
+      "human_rating": 2.5,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j462",
+      "text": "My meditation app said, \u201cHold your breath.\u201d Then it started a 30-second ad.",
+      "human_rating": 2.5,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j477",
+      "text": "The anti-spam webinar sent four reminders. The fourth was titled \u201cSorry for all the emails.\u201d",
+      "human_rating": 2.75,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j478",
+      "text": "The privacy course ended with a survey asking where I live. The field was required.",
+      "human_rating": 2.75,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j481",
+      "text": "My kid asked why adults need privacy. I said, \u201cSo we can have conversations you don't interrupt.\u201d From the hallway: \u201cAbout what?\u201d",
+      "human_rating": 2.75,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j483",
+      "text": "I installed a cat door so she could come and go without waking me. Now she comes in quietly and wakes me to announce it.",
+      "human_rating": 2.75,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j487",
+      "text": "The restaurant said the portions were generous. The waiter asked whether my steak needed its own chair.",
+      "human_rating": 2.25,
+      "predicted_score": 3.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j490",
+      "text": "My toddler learned \u201cplease\u201d and \u201cthank you.\u201d The hostage negotiations are much more professional.",
+      "human_rating": 2.75,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j496",
+      "text": "The doctor wrote \u201creduce stress\u201d on my chart. HR asked for a more measurable objective.",
+      "human_rating": 2.75,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j488",
+      "text": "The waiter called me \u201csir\u201d until my card declined. Then we were on a first-name basis.",
+      "human_rating": 2.75,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j493",
+      "text": "The funeral home offered a family discount. My uncle asked if cousins count.",
+      "human_rating": 2.5,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j479",
+      "text": "My daughter asked what taxes are. I said, \u201cEveryone gives up a little for the common good.\u201d She took a bite of my dessert.",
+      "human_rating": 2.75,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j500",
+      "text": "My gym membership includes unlimited classes. My knees are on the free tier.",
+      "human_rating": 2.75,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j506",
+      "text": "The restaurant says no outside food. My toddler walked in holding one cracker like it had diplomatic immunity.",
+      "human_rating": 2.75,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j510",
+      "text": "The airline offered me priority boarding. I got it when they realized I'd boarded the wrong plane.",
+      "human_rating": 2.25,
+      "predicted_score": 3.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j514",
+      "text": "My uncle says he hates casinos. His rewards card calls him Platinum.",
+      "human_rating": 2.5,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j519",
+      "text": "My doctor told me never to Google symptoms. Halfway through the exam, his monitor reflected: \u201cpurple rash one-sided causes.\u201d",
+      "human_rating": 2.0,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j520",
+      "text": "After Dad's diagnosis, my brother started visiting every day. Mom called it a blessing. Dad changed the safe combination.",
+      "human_rating": 2.5,
+      "predicted_score": 4.6,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j522",
+      "text": "My girlfriend asked if I had a second phone. I said no. She called it.",
+      "human_rating": 2.0,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j524",
+      "text": "My boss says he never reads the anonymous surveys. He quoted mine in my performance review.",
+      "human_rating": 2.0,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j530",
+      "text": "My father always said he wanted to leave this world with nothing. The hospice nurse found three hotel towels in his suitcase.",
+      "human_rating": 2.0,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j534",
+      "text": "The fire-safety trainer said, \u201cNever prop open a fire door.\u201d Five minutes later the extinguisher was holding it open while he wheeled in his projector.",
+      "human_rating": 2.5,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j529",
+      "text": "My friend says he never lies on dating apps. He just uses photos from when the truth was younger.",
+      "human_rating": 2.5,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j536",
+      "text": "Joining my gym took 20 seconds online. To cancel, I need an appointment, photo ID, and a weekday off. Apparently the workout starts at resignation.",
+      "human_rating": 2.0,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j533",
+      "text": "My office says, \u201cBring your whole self to work.\u201d HR asked if some of me could stay home.",
+      "human_rating": 2.0,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j539",
+      "text": "Our company started an employee assistance fund. Payroll enrolled us as the donors.",
+      "human_rating": 2.0,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j541",
+      "text": "Dad says he doesn't have a favorite child. His PIN is my brother's birthday.",
+      "human_rating": 2.5,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j542",
+      "text": "My brother and I agreed to stop comparing salaries. He agreed much faster, which worries me.",
+      "human_rating": 2.75,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j568",
+      "text": "I've never once been unfaithful to your mother. Believe me \u2014 I tried.",
+      "human_rating": 2.0,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j553",
+      "text": "I asked the bank for a small-business loan. They asked for proof I don't need one.",
+      "human_rating": 2.5,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j555",
+      "text": "The safety video says, \u201cStay calm.\u201d It starts with footage of the previous team.",
+      "human_rating": 2.0,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j556",
+      "text": "My climbing instructor says fear is just information. Mine has cited three sources.",
+      "human_rating": 2.5,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j557",
+      "text": "The country club says status doesn't matter. The application asks for my grandfather's member number.",
+      "human_rating": 2.0,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j573",
+      "text": "My wife told me she'd been seeing a therapist twice a week for the past two years. I said I thought that was wonderful \u2014 I'd noticed she'd been so much more relaxed lately.\n\n'I should mention,' she said, 'the sessions are about you.'",
+      "human_rating": 2.5,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j577",
+      "text": "He was the only person at the funeral who wasn't crying.\n\nHe was also the only one who knew it wasn't an accident.",
+      "human_rating": 2.0,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j605",
+      "text": "Two racehorses compare notes about a pinch in the hindquarters before each won. A dog walking past says, 'You idiots, you're being doped.' One horse turns to the other: 'Hey, a talking dog!'",
+      "human_rating": 3.0,
+      "predicted_score": 3.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j584",
+      "text": "After my father died, my mother took care of everything.\n\nHis business partner called it efficient. His accountant called it suspicious.",
+      "human_rating": 1.5,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j583",
+      "text": "My grandmother called the same number every week for fifteen years. She never missed one.\n\nI only found out after she died that it was a prison line.",
+      "human_rating": 1.5,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j608",
+      "text": "A timid man on a plane cannot get past his huge sleeping seatmate and is sick all over him. As he frantically wipes it up the brute's eyes fly open. The little man smiles: 'Feeling better now?'",
+      "human_rating": 3.0,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j615",
+      "text": "In surgery for a heart attack, a woman has a vision of God. 'Will I die?' 'No. You have thirty more years.' So she gets implants, liposuction, a tummy tuck, hair transplants and collagen. She looks great. The day she is discharged she crosses the street and is killed by an ambulance. In heaven she complains: 'You said thirty years!' God shrugs. 'I didn't recognise you.'",
+      "human_rating": 3.5,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j610",
+      "text": "A low roller asks a man in Vegas for $5,000 for his mother's eye operation. 'How do I know you won't gamble it?' 'Oh, I got gambling money.'",
+      "human_rating": 3.0,
+      "predicted_score": 3.7,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j620",
+      "text": "A poodle tells a collie his life is a mess - mean owner, girlfriend ran off with a schnauzer. 'Why don't you see a psychiatrist?' 'I can't. I'm not allowed on the couch.'",
+      "human_rating": 2.5,
+      "predicted_score": 3.7,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j622",
+      "text": "A priest, a minister and a rabbi each go into the woods to convert a bear. The priest read from the catechism and sprinkled holy water - First Communion next week. The minister preached by the stream and the bear let him baptise it. They both look down at the rabbi, in a body cast on a gurney. 'Looking back, maybe I shouldn't have started with the circumcision.'",
+      "human_rating": 3.0,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j639",
+      "text": "Two men are stuck behind a painfully slow foursome. The groundskeeper explains they are blind firefighters who lost their sight saving the clubhouse, so they play free any time. One man says he will donate to their charity. The other says, 'Why can't they play at night?'",
+      "human_rating": 2.75,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j624",
+      "text": "A drowning man in a flood refuses a rowboat, a motorboat and a helicopter, saying each time, 'No thanks, God will save me.' He drowns. In heaven he asks God why He did not help. God says, 'I sent you two boats and a helicopter. What more did you want?'",
+      "human_rating": 3.25,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j640",
+      "text": "A man tells his friend his new dog is remarkable and takes him fishing to prove it. The dog steps out of the boat and walks across the surface of the lake to fetch a duck. The friend says nothing all day. Driving home the man asks if he noticed anything. The friend says, 'Yeah. Your dog can't swim.'",
+      "human_rating": 2.75,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j652",
+      "text": "A boy buys a donkey for $100. The farmer says it died. The boy says he will raffle it off anyway. A month later the farmer asks how it went. 'I sold five hundred tickets at two dollars each and made $898.' 'Didn't anyone complain?' 'Just the winner. I gave him his two dollars back.'",
+      "human_rating": 3.25,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j617",
+      "text": "A man sees a sign, 'Talking Dog for Sale.' The dog tells him it rescued avalanche victims in the Alps, served in Iraq, and now reads to residents of a retirement home. Flabbergasted, the man asks the owner why he would sell him. 'Because he's a liar. He never did any of that.'",
+      "human_rating": 3.25,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j647",
+      "text": "A man dies and is shown a day in hell - a party, old friends, music - and a day in heaven, which is pleasant and dull. He picks hell. He arrives to fire and torment. 'Yesterday it was wonderful!' The devil says, 'Yesterday we were recruiting you. Today you're staff.'",
+      "human_rating": 3.25,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j654",
+      "text": "A woman tells her husband there's water in the carburettor. He says, 'You don't even know what a carburettor is. Where's the car?' She says, 'In the swimming pool.'",
+      "human_rating": 3.0,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j668",
+      "text": "A man is struggling to find a parking space. 'Lord,' he prays, 'I can't stand this. If you open a space up for me, I swear I'll give up the drink and go to mass every Sunday.' Suddenly the clouds part and the sun shines on an empty spot. Without hesitation the man says: 'Never mind, I found one!'",
+      "human_rating": 3.25,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j663",
+      "text": "A boy tells his father he has been expelled for cheating on a biology test. The father asks what happened. 'I wrote down that a fish breathes through gills.' 'That's correct.' 'So did the boy next to me.'",
+      "human_rating": 2.5,
+      "predicted_score": 3.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j671",
+      "text": "The village blacksmith finally found an apprentice willing to work hard for long hours. He instructed the boy, 'When I take the shoe out of the fire, I'll lay it on the anvil; and when I nod my head, you hit it with this hammer.' The apprentice did just as he was told. Now he's the village blacksmith.",
+      "human_rating": 3.25,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j675",
+      "text": "I was digging in our garden in the middle of the night when I found a chest full of gold coins. I wanted to run inside the house and tell my wife about it - but then I remembered why I was digging in our garden in the middle of the night.",
+      "human_rating": 3.25,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j672",
+      "text": "A businessman flying first class is seated next to a parrot. The parrot orders a Glenlivet, neat; the businessman asks for a Coke. After a few minutes the bird yells, 'Where's my scotch? Give me my scotch!' The attendant rushes over. Later they order another round, the bird gives the crew grief, and the businessman joins in: 'Yeah, the service stinks!' The attendant grabs them both, opens the hatch and throws them out. As they hurtle toward the ground, the parrot says, 'Wow, that took a lot of guts for a guy with no wings.'",
+      "human_rating": 3.25,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j665",
+      "text": "A man walks into a rooftop bar and takes a seat next to another guy. 'What are you drinking?' he asks. 'Magic beer.' 'Oh, yeah? What's so magical about it?' Then he shows him: he swigs some beer, dives off the roof, flies around the building, and returns to his seat with a triumphant smile. 'Amazing!' the man says. 'Lemme try some of that!' He grabs the beer, downs it, leaps off the roof - and plummets fifteen stories to the ground. The bartender shakes his head. 'You know, you're a real jerk when you're drunk, Superman.'",
+      "human_rating": 3.5,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j659",
+      "text": "A man tells his friend he has finally learned to be honest with his wife about everything. The friend asks how it is going. 'I don't know. She hasn't come out of the bathroom in two days.'",
+      "human_rating": 2.75,
+      "predicted_score": 3.7,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j685",
+      "text": "'If there are any idiots in the room, will they please stand up,' said the sarcastic teacher. After a long silence, one freshman rose to his feet. 'Now then mister, why do you consider yourself an idiot?' inquired the teacher with a sneer. 'Well, actually I don't,' said the student, 'but I hate to see you standing up there all by yourself.'",
+      "human_rating": 3.5,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j698",
+      "text": "The Pope is early for his flight and asks his driver if he can take the wheel. He is rusty, drives badly, gets pulled over. The officer's eyes go wide; he radios the chief. 'I've pulled over an important figure.' 'How important? A governor?' 'Bigger.' 'A celebrity?' 'More important.' 'WELL WHO IS IT?' 'Well, actually I'm not sure. But the Pope's his driver.'",
+      "human_rating": 3.5,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j691",
+      "text": "An MIT linguistics professor was lecturing his class. 'In English,' he said, 'a double negative forms a positive. However, in some languages, such as Russian, a double negative remains a negative. But there isn't a single language, not one, in which a double positive can express a negative.' A voice from the back of the room said, 'Yeah, right.'",
+      "human_rating": 3.5,
+      "predicted_score": 4.7,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j708",
+      "text": "Who is the greatest chicken-killer in Shakespeare? Macbeth, because he did murder most fowl.",
+      "human_rating": 2.5,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j703",
+      "text": "A poor man meets a rich man around Christmas. 'What are you getting your wife?' 'Diamond earrings and a Mercedes.' 'Why two gifts?' 'If she doesn't like the earrings she can drive to the store and exchange them.' 'And you?' 'A pair of slippers and a vibrator.' 'Why those two?' 'This way, if she doesn't like the slippers she can go f- herself.'",
+      "human_rating": 3.0,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j713",
+      "text": "Two salesmen passing a house spotted a very peculiar chimney. They asked a flaxen-haired urchin standing nearby if it 'drawed well,' whereupon the urchin gave them the stinging retort: 'Yes, it draws all the attention of all the damned fools that pass this road.'",
+      "human_rating": 2.75,
+      "predicted_score": 3.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j718",
+      "text": "A gawky lad from New England took his girl to the Tunnel of Love. Afterward they expressed disappointment. 'Shucks,' the boy said, 'it was dark and damp and uncomfortable. Besides, we got soaking wet.' 'How come?' asked a friend. 'Did the boat leak?' The kid looked amazed. 'There's a BOAT?'",
+      "human_rating": 3.0,
+      "predicted_score": 3.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j727",
+      "text": "A gynecologist wants a career change and enrols to become a mechanic. She studies hard for the final exam. When she sees the grade she freaks out - it's 150% - and goes to the instructor. 'You took the entire engine apart, every nut and bolt, without breaking it. That got you 50%. Then you put it back together perfectly and it ran better than before. That got you another 50%.' 'But what about the extra 50%?' 'Oh,' says the instructor. 'You got a bonus for doing it all through the muffler.'",
+      "human_rating": 3.25,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j725",
+      "text": "Three men are stranded on a deserted island when they come across a tribe of cannibals. The leader says, 'If each of you collects 10 fruit and brings them back, we won't eat you.' The first man returns with 10 apples. The leader says, 'Now stuff them all up yourself without stopping or laughing, otherwise we'll eat you.' He can't manage all 10, so the tribe eats him. The second man returns with 10 berries and is told the same thing. He gets to 9, then bursts out laughing. The tribe eats him. In Heaven he meets the first man, who exclaims, 'Why did you laugh? Just one more berry and you'd have been safe!' The second man says, 'Well, I was almost there, then I saw the last guy coming back with pineapples.'",
+      "human_rating": 3.25,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j728",
+      "text": "A man walks into a pub and sits next to a sad old man. 'See this pub? I crafted these bricks in my own kiln, laid the foundations and built the whole thing myself. But do they call me Alan the Bricklayer? No!' He points out the window. 'See that fence? I chopped down the trees, hammered the nails, put the whole thing together. But do they call me Alan the Fence Builder? No!' Then: 'See that beer you're drinking? I brewed it myself, from a recipe handed down for generations. But do they call me Alan the Beer Brewer? No!' He slams his fist on the bar. 'But you make love to a sheep one time...'",
+      "human_rating": 3.25,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j729",
+      "text": "Johnny's teacher asks, 'If there were five birds on a fence and you fired a gun at one, how many would be left?' 'None,' Johnny replies, 'because the others would fly away.' 'The answer is four,' says the teacher, 'but I like your way of thinking.' 'Now I have a question for you,' says Johnny. 'Three women are sitting in an ice cream parlor. One is looking at her ice cream, one is biting hers, one is licking it. Which one is married?' 'Well,' says the teacher nervously, 'I guess the third one.' 'It's the one wearing the wedding ring,' Johnny replies, 'but I like your way of thinking.'",
+      "human_rating": 3.25,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j730",
+      "text": "A pregnant woman accidentally swallowed three bullets. She later gave birth to triplets. Years later the eldest came to her and said, 'Mom, I was peeing and a bullet came out!' The next day the second said the same thing. The day after, the third came downstairs and the mother said, 'Let me guess - you were peeing and a bullet came out?' 'No,' he said. 'I pulled down my pants and shot the dog.'",
+      "human_rating": 3.0,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j733",
+      "text": "A walrus takes his car to the mechanic, who needs an hour, so the walrus goes to an ice cream parlor. He struggles to eat without hands and gets ice cream all down himself. Back at the shop, the mechanic says, 'It looks like you've just blown a seal.' The walrus replies, 'No, it's just ice cream.'",
+      "human_rating": 2.75,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j741",
+      "text": "When I told my date I worked with animals, she found it really sweet and asked more about my job. So I told her: 'I'm a butcher.'",
+      "human_rating": 3.0,
+      "predicted_score": 3.7,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j737",
+      "text": "'My son had to give up his career because of fallen arches,' said a man to his friend. 'He's an athlete?' the friend asked. The man shook his head and replied, 'An architect.'",
+      "human_rating": 3.0,
+      "predicted_score": 3.7,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j742",
+      "text": "I wondered why the baseball kept getting bigger. Then it hit me.",
+      "human_rating": 2.75,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j743",
+      "text": "A bear walks into a bar and says, 'Can I have a ... Coke?' The bartender asks, 'What's with the big pause?' The bear replies, 'I don't know. I was born with them.'",
+      "human_rating": 3.0,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j754",
+      "text": "'Daddy, there's a man at the door. He says he's collecting for the nursing home.' 'That's perfect. Tell him Grandpa is coming in a moment.'",
+      "human_rating": 3.0,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j757",
+      "text": "I just came across my wife's Tinder profile and I'm so angry about her lies. She is not 'fun to be around.'",
+      "human_rating": 3.25,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j766",
+      "text": "A man is walking through the woods and finds a suitcase. Inside he finds a mother fox and her four cubs. He immediately calls animal control. 'Oh no, that's terrible,' says the worker. 'Are they moving?' The man replies, 'I dunno, but I guess that would explain the suitcase.'",
+      "human_rating": 3.5,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j790",
+      "text": "Dave hates doctors, so whenever he is sick he calls his brother Henry, a vet, who says 'I'm not a doctor, but here's what I'd do.' One day Dave breaks his leg and calls Henry. Henry is quiet for a bit, then says: 'Dave, I've got bad news.'",
+      "human_rating": 3.25,
+      "predicted_score": 3.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j771",
+      "text": "Heard about the new restaurant called Karma? There's no menu - you get what you deserve.",
+      "human_rating": 3.0,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j792",
+      "text": "A man in a bar hears a voice say 'nice tie!' The bar is empty except for him and the bartender. A few sips later: 'beautiful shirt.' He calls the bartender over. 'I keep hearing voices saying nice things and there's nobody here.' 'It's the peanuts.' 'Say what?' 'You heard me. They're complimentary.'",
+      "human_rating": 3.0,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j784",
+      "text": "A city stockbroker quits for a wilderness cabin. Six months later a huge lumberjack knocks and invites him to a party Saturday. 'I should warn you, there's gonna be heavy drinking.' 'That's fine.' 'There'll probably be fighting too.' 'I can take care of myself.' 'And there might be some pretty wild sex.' 'We're all consenting adults.' 'Right then, see you Saturday.' 'Wait - what should I wear?' The lumberjack scratches his beard. 'Don't suppose it matters much. It's just gonna be you and me.'",
+      "human_rating": 3.5,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j778",
+      "text": "A guy is skydiving. He pulls the ripcord, nothing. He pulls the reserve, nothing. Panicking, he notices a man coming UP towards him at speed. He shouts, 'Do you know anything about parachutes?' The man answers, 'No - do you know anything about gas BBQs?'",
+      "human_rating": 3.5,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j798",
+      "text": "A Hollywood hostess instructed her new maid before a party: 'Now remember, Marie, when you serve my guests, don't wear any jewelry.' 'I haven't anything valuable, madam,' answered the maid. 'But thanks for the warning just the same.'",
+      "human_rating": 2.75,
+      "predicted_score": 3.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j806",
+      "text": "A cruise ship passes by a remote island, and all the passengers see a bearded man running around and waving his arms wildly. 'Captain,' one passenger asks, 'who is that man over there?' 'I have no idea,' the captain says, 'but he goes nuts every year when we pass him.'",
+      "human_rating": 3.5,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j817",
+      "text": "A man takes his sick Chihuahua to the vet. Soon a Labrador walks in, sniffs the Chihuahua for 10 minutes and leaves. Then a cat comes in, stares at the Chihuahua for 10 minutes and leaves. Finally the doctor comes in, prescribes some medicine and hands the man a $250 bill. 'This must be a mistake - I've been here only 20 minutes!' 'No mistake. It's $100 for the lab test, $100 for the cat scan and $50 for the medicine.'",
+      "human_rating": 3.25,
+      "predicted_score": 4.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j820",
+      "text": "A businessman found an inexperienced handyman painting the walls, wearing two heavy parkas on a hot summer day. Thinking this strange, he asked why. The handyman showed him the instructions on the can of paint: 'For best results, put on two coats.'",
+      "human_rating": 3.0,
+      "predicted_score": 3.8,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j832",
+      "text": "What is the difference between a long-term spouse and a volcano? With enough years of study and observation, one can predict a volcano's explosive tendencies.",
+      "human_rating": 3.0,
+      "predicted_score": 3.7,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j855",
+      "text": "When I told my girlfriend I was named after Thomas Jefferson, she rolled her eyes and said, 'Your name is Brian.' I said, 'I know, but - I was named AFTER Thomas Jefferson.'",
+      "human_rating": 3.0,
+      "predicted_score": 3.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j801",
+      "text": "Rushing up to the ticket counter, a man gasped, 'Miss, please help me. I have to get to Chicago in the worst way!' The clerk calmly pointed to her left and said, 'Sir, that would be the airline next to us.'",
+      "human_rating": 2.75,
+      "predicted_score": 3.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "j844",
+      "text": "A man sits at a bar and orders 10 beers, drinking them one after another. Then nine. Then eight, and so on down to four. After the last four he says to the bartender: 'I don't understand this. The less beers I drink, the more drunk I get.'",
+      "human_rating": 3.0,
+      "predicted_score": 3.2,
+      "predicted_diagnosis": null
+    },
+    {
+      "id": "UH-06",
+      "text": "Why can't anyone win an argument with the Statue of Liberty? She's had the upper hand since 1886.",
+      "human_rating": 3.0,
+      "predicted_score": 3.2,
+      "predicted_diagnosis": null
+    }
+  ]
+}

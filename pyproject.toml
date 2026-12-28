@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "frameshift"
+version = "0.1.0"
+description = "A corpus, rubric, and validated LLM judge for computational humor research"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+    "anthropic>=0.40.0",
+]
+
+[project.scripts]
+frameshift = "frameshift.score:main"
+
+[project.urls]
+Repository = "https://github.com/A79-ai/creative-ai/tree/main/jokes"
+
+[tool.hatch.build.targets.wheel]
+packages = ["frameshift"]
