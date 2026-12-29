@@ -15,8 +15,8 @@ shows a joke and a number teaches the wrong task.
 |---|---|---|
 | found / generated | 8 / 8 | found jokes are longer and better-rated. An all-found set teaches "long, therefore good" without anyone writing it down. |
 | escape hatches fired | 6 of 16 | a model that never sees `NOT_ESTABLISHED` used will never use it. **This is the most important property of the set.** |
-| length-matched, rating differs | j486 (14w, 2.75) vs j517 (13w, 2.0); j734 (39w, 3.25) vs j745 (41w, 2.75) | teaches that length is not the variable |
-| rating-similar, length differs | j734 (39w, 3.25) vs j591 (153w, 3.5) | same |
+| length-matched, rating differs | j486 (14w, 2.75) vs j517 (13w, 2.0); j734 (39w, 3.5) vs j745 (41w, 2.75) | teaches that length is not the variable |
+| rating-similar, length differs | j734 (39w, 3.5) vs j591 (153w, 3.0) | same |
 | every rating band 2.0–5.0 | yes | |
 
 **Do not add examples without checking the found/generated balance and the
@@ -96,7 +96,7 @@ what makes the reader able to complete the third.
 
 ---
 
-### F3 — `j591` · rated 3.5 · **153 words**
+### F3 — `j591` · rated 3.0 · **153 words**
 
 > A bagpiper is asked to play at a graveside service for an elderly homeless
 > man with no family or friends, at a graveyard beside a small village church.
@@ -170,7 +170,7 @@ captures it.
 
 ---
 
-### F5 — `j734` · rated 3.25 · convergence lane
+### F5 — `j734` · rated 3.5 · convergence lane
 
 > Three nuns were sitting on a bench when a man ran past completely naked. The
 > first nun had a stroke. The second nun also had a stroke. The third nun
@@ -301,7 +301,7 @@ preaching."*
 
 ---
 
-### G1 — `j511` · rated 3.0 · **the best generated joke in 349**
+### G1 — `j511` · rated 2.5 · **the best generated joke in 349**
 
 > At the reading of my grandfather's will, the lawyer said, "He left everything
 > to charity." My aunt burst into tears. Apparently Charity is 27 and lives in
@@ -331,7 +331,7 @@ person* changes, not just a phrase.
 
 ---
 
-### G2 — `j083` · rated 3.0
+### G2 — `j083` · rated 2.5
 
 > After six months of couples therapy, Daniel got down on one knee. His wife
 > burst into tears. The therapist sighed, 'For the last time, Daniel, I'm
@@ -384,7 +384,7 @@ person* changes, not just a phrase.
 
 ---
 
-### G4 — `j464` · rated 2.75 · **ALREADY_SUSPECTED fires**
+### G4 — `j464` · rated 2.5 · **ALREADY_SUSPECTED fires**
 
 > The realtor said the basement had never flooded. The furnace was sitting on
 > cinder blocks.
