@@ -10,12 +10,12 @@ tags:
   - computational-humor
   - benchmark
   - llm-judge
-pretty_name: FrameShift
+pretty_name: JokeBench
 size_categories:
   - n<1K
 ---
 
-# FrameShift
+# JokeBench
 
 A corpus of 914 English jokes with human ratings, an empirically derived
 rubric, and a validated LLM judge for computational humor research.
@@ -30,10 +30,10 @@ language, and dark themes. The `nsfw` field flags the strongest material
 
 Humor research has long suffered from two problems: rating corpora are small,
 and automated judges are trained on agreement with other automated systems
-rather than on a theory of why something is funny. FrameShift addresses both.
+rather than on a theory of why something is funny. JokeBench addresses both.
 
 The corpus was built from internet joke sources and an LLM generation pipeline,
-then rated by a single expert rater using the FrameShift rubric — a 775-line
+then rated by a single expert rater using the JokeBench rubric — a 775-line
 theory of joke structure grounded in belief installation, frame correction, and
 reader cost. The LLM judge achieves AUC 0.842 on a held-out 200-joke eval set,
 against a random baseline of ~0.53.
@@ -80,7 +80,7 @@ against a random baseline of ~0.53.
 
 There is one split (`train`) containing all 914 jokes. The 200-joke benchmark
 eval set is identified by `data/eval_ids.json` in the
-[FrameShift GitHub repo](https://github.com/a79ai/frameshift). It is
+[JokeBench GitHub repo](https://github.com/a79ai/jokebench). It is
 frozen — do not add eval jokes to training data.
 
 ---
@@ -90,7 +90,7 @@ frozen — do not add eval jokes to training data.
 ```python
 from datasets import load_dataset
 
-ds = load_dataset("amitp/frameshift")
+ds = load_dataset("amitp/jokebench")
 
 # Safe subset only
 safe = ds["train"].filter(lambda x: not x["nsfw"])
@@ -108,12 +108,12 @@ high_found = ds["train"].filter(
 
 ## Benchmarking
 
-FrameShift includes a frozen 200-joke eval set and a benchmark runner. Any
+JokeBench includes a frozen 200-joke eval set and a benchmark runner. Any
 model that can follow structured JSON instructions can be tested:
 
 ```bash
-git clone https://github.com/a79ai/frameshift
-cd frameshift
+git clone https://github.com/a79ai/jokebench
+cd jokebench
 export ANTHROPIC_API_KEY=...
 python3 benchmark/run_model.py --model claude-sonnet-4-6
 ```
@@ -146,11 +146,11 @@ higher. The full rubric with worked corpus examples is in
 ## Citation
 
 ```bibtex
-@misc{frameshift2026,
+@misc{jokebench2026,
   author    = {Amit Prakash},
-  title     = {FrameShift: A Corpus, Rubric, and Validated Judge for Computational Humor Research},
+  title     = {JokeBench: A Corpus, Rubric, and Validated Judge for Computational Humor Research},
   year      = {2026},
-  url       = {https://github.com/a79ai/frameshift},
+  url       = {https://github.com/a79ai/jokebench},
 }
 ```
 

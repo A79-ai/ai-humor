@@ -1,10 +1,10 @@
-"""Run a model against the FrameShift measurement set and report AUC.
+"""Run a model against the JokeBench measurement set and report AUC.
 
 The measurement set is 100 jokes frozen in data/measurement_set_ids.txt,
 stratified by rating band and generation source. Ground truth ratings are
 human-assigned (1–5 scale). A joke is considered 'funny' at threshold 3.0.
 
-The script uses the same system prompt as the FrameShift judge — it measures
+The script uses the same system prompt as the JokeBench judge — it measures
 whether a model can apply the rubric accurately. Run different models to see
 which achieves the best AUC.
 
@@ -279,7 +279,7 @@ def metrics(results: list[dict], threshold: float) -> dict:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Benchmark a model on the FrameShift eval set")
+    ap = argparse.ArgumentParser(description="Benchmark a model on the JokeBench eval set")
     ap.add_argument("--model", default="claude-haiku-5-5",
                     help="Anthropic model ID (default: claude-haiku-5-5)")
     ap.add_argument("--api-key", help="Anthropic API key (or set ANTHROPIC_API_KEY)")

@@ -31,7 +31,7 @@ Built once, then frozen. Nothing below is allowed to drift between experiments.
 
 ## Benchmark findings
 
-Results from running the FrameShift judge across models. Reference AUC (the judge scoring itself, using claude-sonnet-4-6) is **0.842**.
+Results from running the JokeBench judge across models. Reference AUC (the judge scoring itself, using claude-sonnet-4-6) is **0.842**.
 
 | Model | Effort | AUC | Spearman r | Acc@2.5 |
 |---|---|---|---|---|

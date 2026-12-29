@@ -6,7 +6,7 @@ Usage:
     echo "Some joke." | python score.py -
 
     # As an installed CLI
-    frameshift score "..."
+    jokebench score "..."
 """
 from __future__ import annotations
 
@@ -32,12 +32,12 @@ def score_joke(text: str, api_key: str | None = None) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Score a joke using the FrameShift rubric.",
+        description="Score a joke using the JokeBench rubric.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
-  frameshift score "Why did the scarecrow win an award? Outstanding in his field."
-  echo "Some joke text." | frameshift score -
+  jokebench score "Why did the scarecrow win an award? Outstanding in his field."
+  echo "Some joke text." | jokebench score -
         """,
     )
     parser.add_argument(

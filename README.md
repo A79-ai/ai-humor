@@ -1,4 +1,4 @@
-# FrameShift
+# JokeBench
 
 I've been collecting and telling jokes since I was six. When I wanted an AI side project in a less crowded area, humor felt like the right one. It's genuinely hard, and unlike most creative tasks, a joke tells you in three seconds whether it worked.
 
@@ -154,9 +154,9 @@ Open a PR with your result file and a new row in the table. Contributions to the
 ## Cite & license
 
 ```bibtex
-@misc{frameshift2026,
+@misc{jokebench2026,
   author    = {Amit Prakash},
-  title     = {FrameShift: A Corpus, Rubric, and Validated Judge for Computational Humor Research},
+  title     = {JokeBench: A Corpus, Rubric, and Validated Judge for Computational Humor Research},
   year      = {2026},
   url       = {https://github.com/A79-ai/joke-bench},
 }

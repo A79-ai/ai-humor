@@ -1,4 +1,4 @@
-# Contributing to FrameShift
+# Contributing to JokeBench
 
 ## Adding a model to the leaderboard
 
