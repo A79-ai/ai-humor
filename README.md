@@ -48,13 +48,46 @@ echo "My wife told me I had to stop acting like a flamingo. I had to put my foot
 
 | Artifact | Location | What it is |
 |---|---|---|
-| Corpus | `data/jokes.jsonl` | 904 jokes I rated by hand, with annotations, scores, and origin traces |
+| Corpus | `data/jokes.jsonl` | 904 jokes rated and annotated by hand |
+| NSFW corpus | `data/jokes_nsfw.jsonl.gpg` | 97 adult jokes with encrypted text; passphrase hidden in the repo |
+| Measurement set | `data/measurement_set_ids.txt` | 100 frozen joke IDs, stratified by rating and origin — the benchmark eval set |
 | Rubric | `judge/rubric_merged.md` | The rubric the judge uses, with worked examples from the corpus |
 | K-shot examples | `judge/kshot_examples.md` | 16 annotated jokes included in the judge prompt |
 | Judge | `judge/judge.py` | Model-agnostic scorer with file caching and prompt caching |
-| Score CLI | `judge/score.py` | CLI wrapper to score a single joke |
-| Benchmark runner | `benchmark/run_model.py` | Runs any model on the measurement set and outputs AUC, Spearman r, and accuracy |
-| Measurement set | `data/measurement_set_ids.txt` | 100 frozen joke IDs with human ratings, stratified by rating band and generation source |
+| Score CLI | `judge/score.py` | Score a single joke from the command line |
+| Benchmark runner | `benchmark/run_model.py` | Run any model on the measurement set; outputs AUC, Spearman r, and accuracy |
+
+---
+
+## Corpus format
+
+Each line of `data/jokes.jsonl` is a JSON object:
+
+```json
+{
+  "id": "j001",
+  "text": "What do suicide bombers fear most? Dying alone.",
+  "is_generated": false,
+  "rating": 5.0,
+  "reasoning": {
+    "belief": "The reader hears 'dying alone' as a fear of a lonely death, with no loved ones present.",
+    "pivot": "'Dying alone' — the idiom's emotional reading (lonely death) versus its literal reading (dying without also killing others).",
+    "verdict": "Single dominant prediction, hard invert. The subject forces the literal reading; the reader supplies the connection unassisted.",
+    "craft": "Bare riddle form — no scene, no characters. When the subject alone forces the second reading, construction is subtraction."
+  }
+}
+```
+
+**Fields:**
+- `id` — unique identifier (e.g. `j001`)
+- `text` — joke text. NSFW jokes show a placeholder; full text is in `data/jokes_nsfw.jsonl.gpg`
+- `is_generated` — `false` = found or collected (internet, oral tradition); `true` = AI-generated, with varying levels of human input (in some cases I supplied a pivot phrase or setup, the model supplied the rest; in others the model wrote the whole thing)
+- `rating` — 1.0–5.0 on a single-rater scale. 3.0 is the threshold for a joke that works; most of the corpus sits between 2.0 and 4.0
+- `reasoning` — structured annotation:
+  - `belief`: what the reader holds as true at the end of the setup
+  - `pivot`: the word, phrase, or situation that carries two readings
+  - `verdict`: why it succeeds or fails as a joke
+  - `craft` *(optional)*: additional observation about construction; present only where it adds something specific
 
 ---
 
@@ -91,7 +124,7 @@ Even with the rubric, models tend to break in the same few ways when they try to
 
 ## Leaderboard
 
-Evaluated on the 100-joke measurement set (`data/measurement_set_ids.txt`), using 3.0 as the bar for a joke that actually works. The judge works with any model that can reliably return structured JSON. Add your model by running the benchmark and opening a PR.
+Evaluated on the 100-joke measurement set (`data/measurement_set_ids.txt`), using 3.0 as the bar for a joke that actually works. The measurement set is frozen — the IDs won't change, so results stay comparable over time. The judge works with any model that can reliably return structured JSON.
 
 | Model | Spearman r | Acc@3.0 |
 |---|---|---|
@@ -110,7 +143,7 @@ python3 benchmark/run_model.py --model <model-id>
 # results saved to benchmark/results/<model>_<timestamp>.json
 ```
 
-Open a PR with your result file and a new row in the table. See `CONTRIBUTING.md` for the full protocol.
+Open a PR with your result file and a new row in the table. Contributions to the corpus — new jokes with ratings and annotations — are also welcome. See `CONTRIBUTING.md` for both protocols.
 
 ---
 
