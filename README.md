@@ -4,7 +4,7 @@ I've been collecting and telling jokes since I was six. When I wanted an AI side
 
 This repo has what came out of that project: 904 jokes I rated and annotated by hand, a judge that scores jokes on a 1–5 scale, and a benchmark for testing how well models can tell what's funny.
 
-The short version of what I ran into: once you teach a model the structure of a joke, it can produce jokes that pass every structural check and still aren't funny. Getting a judge to tell the difference took about a year of iteration.
+The short version of what I ran into: once you teach a model the structure of a joke, it can produce jokes that pass every structural check and still aren't funny. Getting a judge to tell the difference took about five months of iteration.
 
 The full story is in the [blog post](https://github.com/A79-ai/ai-humor).
 
