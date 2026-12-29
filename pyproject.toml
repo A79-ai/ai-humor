@@ -17,7 +17,7 @@ dependencies = [
 frameshift = "frameshift.score:main"
 
 [project.urls]
-Repository = "https://github.com/A79-ai/ai-humor"
+Repository = "https://github.com/A79-ai/joke-bench"
 
 [tool.hatch.build.targets.wheel]
 packages = ["frameshift"]
