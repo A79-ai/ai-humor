@@ -1,12 +1,12 @@
 # Corpus
 
-914 jokes, one per line in `jokes.jsonl`. All files here are checked in and change only deliberately — they are the inputs the judge is built from.
+904 jokes, one per line in `jokes.jsonl`. All files here are checked in and change only deliberately — they are the inputs the judge is built from.
 
 ## Files
 
 | File | Records | What it is |
 |---|---|---|
-| `jokes.jsonl` | 914 | The full corpus. 506 found (human-authored), 349 generated (machine-authored), 59 unrated. |
+| `jokes.jsonl` | 904 | The full corpus. 501 found (human-authored), 403 generated (machine-authored), all rated. |
 | `jokes_nsfw.jsonl.gpg` | 104 | Adult-only jokes, same schema. Encrypted; decrypt with `gpg --decrypt jokes_nsfw.jsonl.gpg > jokes_nsfw.jsonl`. The passphrase is hidden somewhere in this repo. |
 
 ## Field reference

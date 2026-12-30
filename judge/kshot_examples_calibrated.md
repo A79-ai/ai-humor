@@ -539,7 +539,7 @@ keeping jokes where human–model agreement was ≤ 0.9 points apart. Each examp
 is a fully scored diagnosis, not just a schema demonstration.
 
 **When to use this file instead of `kshot_examples.md`:** If benchmarking a
-model that shows severe score compression on the 200-joke eval set (AUC below
+model that shows severe score compression on the 100-joke measurement set (AUC below
 ~0.70, predictions capped around 3.5), try this variant. Note that adding these
 examples raised AUC for compressed models but lowered the reference AUC for
 `claude-sonnet-4-6` from 0.842 to 0.820, so the two variants are not directly

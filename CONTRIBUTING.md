@@ -86,7 +86,7 @@ Results are saved to `benchmark/results/<model>_<timestamp>.json`. Open a pull r
 
 **What counts as a valid submission:**
 - Judge prompt unchanged — no modifications to `judge/judge.py`, `judge/rubric_merged.md`, or `judge/kshot_examples.md`
-- Full eval set scored — all 200 IDs in `data/eval_ids.json`
+- Full measurement set scored — all 100 IDs in `data/measurement_set_ids.txt`
 - Document the provider and any adapter code used
 
 ---
@@ -114,7 +114,7 @@ After adding jokes:
 2. Run `python3 judge/tag_nsfw.py` to classify NSFW content
 3. Update `data/README.md` with the new counts
 
-Do not modify `data/eval_ids.json` — the eval set is frozen so leaderboard numbers stay comparable across runs.
+Do not modify `data/measurement_set_ids.txt` — the measurement set is frozen so leaderboard numbers stay comparable across runs.
 
 ---
 

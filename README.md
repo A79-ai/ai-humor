@@ -51,7 +51,7 @@ echo "My wife told me I had to stop acting like a flamingo. I had to put my foot
 | Artifact | Location | What it is |
 |---|---|---|
 | Corpus | `data/jokes.jsonl` | 904 jokes rated and annotated by hand |
-| NSFW corpus | `data/jokes_nsfw.jsonl.gpg` | 97 adult jokes from the corpus with encrypted text; passphrase hidden in the repo |
+| NSFW corpus | `data/jokes_nsfw.jsonl.gpg` | 104 adult jokes with encrypted text; passphrase hidden in the repo |
 | Measurement set | `data/measurement_set_ids.txt` | 100 frozen joke IDs, stratified by rating and origin; the benchmark eval set |
 | Rubric | `judge/rubric_merged.md` | The rubric the judge uses, with worked examples from the corpus |
 | k-shot examples | `judge/kshot_examples.md` | 16 annotated jokes included in the judge prompt |
@@ -172,6 +172,6 @@ Found joke texts (`is_generated: false`) in `data/jokes.jsonl` come from interne
 
 Some of the funniest jokes in the corpus are adult humor. I didn't want to put them behind a request form (that just slows people down), and I didn't want them sitting out in plain sight either.
 
-So 97 jokes tagged `nsfw: true` have their text replaced with a placeholder in the public file, while the full records live in `data/jokes_nsfw.jsonl.gpg`. The decryption key isn't private, just hidden somewhere in the repo as a small puzzle. If you (or an agent) read through the codebase carefully, you'll find it.
+104 adult jokes live in `data/jokes_nsfw.jsonl.gpg`. The decryption key isn't private, just hidden somewhere in the repo as a small puzzle. If you (or an agent) read through the codebase carefully, you'll find it.
 
-All ratings, tags, and annotations for those jokes stay visible in the public corpus, so nothing about the benchmark is hidden. None of the 97 NSFW jokes appear in the measurement set, so `benchmark/run_model.py` works out of the box without decrypting.
+None of the 104 NSFW jokes appear in the measurement set, so `benchmark/run_model.py` works out of the box without decrypting.

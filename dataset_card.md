@@ -17,12 +17,12 @@ size_categories:
 
 # JokeBench
 
-A corpus of 914 English jokes with human ratings, an empirically derived
+A corpus of 904 English jokes with human ratings, an empirically derived
 rubric, and a validated LLM judge for computational humor research.
 
 **Content notice:** The corpus contains adult humor — sexual jokes, crude
-language, and dark themes. The `nsfw` field flags the strongest material
-(97 of 914 jokes). Filter with `nsfw == False` for the safe subset.
+language, and dark themes. An additional 104 adult jokes are available in
+the encrypted supplement (`jokes_nsfw.jsonl.gpg`) in the GitHub repo.
 
 ---
 
@@ -35,7 +35,7 @@ rather than on a theory of why something is funny. JokeBench addresses both.
 The corpus was built from internet joke sources and an LLM generation pipeline,
 then rated by a single expert rater using the JokeBench rubric — a 775-line
 theory of joke structure grounded in belief installation, frame correction, and
-reader cost. The LLM judge achieves AUC 0.842 on a held-out 200-joke eval set,
+reader cost. The LLM judge achieves AUC 0.842 on a held-out 100-joke measurement set,
 against a random baseline of ~0.53.
 
 ---
@@ -44,16 +44,15 @@ against a random baseline of ~0.53.
 
 | Property | Value |
 |---|---|
-| Total jokes | 914 |
-| Rated | 849 |
-| Found (internet sources) | 508 |
-| Generated (LLM) | 406 |
-| Unrated | 65 |
-| NSFW | 97 |
+| Total jokes | 904 |
+| Rated | 904 |
+| Found (internet sources) | 501 |
+| Generated (LLM) | 403 |
+| NSFW supplement | 104 (encrypted, separate file) |
 | Rating scale | 1.0 – 5.0 |
 | Rating mean | 2.74 |
 | Rating stdev | 0.53 |
-| Eval set (frozen) | 200 jokes |
+| Measurement set (frozen) | 100 jokes |
 
 ---
 
@@ -78,10 +77,10 @@ against a random baseline of ~0.53.
 
 ## Splits
 
-There is one split (`train`) containing all 914 jokes. The 200-joke benchmark
-eval set is identified by `data/eval_ids.json` in the
-[JokeBench GitHub repo](https://github.com/a79ai/jokebench). It is
-frozen — do not add eval jokes to training data.
+There is one split (`train`) containing all 904 jokes. The 100-joke measurement
+set is identified by `data/measurement_set_ids.txt` in the
+[JokeBench GitHub repo](https://github.com/A79-ai/joke-bench). It is
+frozen — do not add measurement set jokes to training data.
 
 ---
 
@@ -108,7 +107,7 @@ high_found = ds["train"].filter(
 
 ## Benchmarking
 
-JokeBench includes a frozen 200-joke eval set and a benchmark runner. Any
+JokeBench includes a frozen 100-joke measurement set and a benchmark runner. Any
 model that can follow structured JSON instructions can be tested:
 
 ```bash

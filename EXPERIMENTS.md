@@ -40,7 +40,7 @@ Results from running the JokeBench judge across models. Reference AUC (the judge
 | claude-sonnet-5-5 | low | 0.699 | 0.338 | 0.510 |
 | claude-haiku-5-5 | default | 0.627 | 0.040 | 0.600 |
 
-**Key finding — Sonnet 5.5 scores ~15 AUC points below Sonnet 4.6.** Diagnosis: score compression. Sonnet 5.5 predictions max at 3.5; human scores reach 5.0. 88 false negatives vs 6 false positives on the 200-joke eval. Effort level makes no meaningful difference (0.696 vs 0.699) — switching to `effort: low` helps the worst false negatives but creates equivalent new errors elsewhere, netting to zero on the full eval.
+**Key finding — Sonnet 5.5 scores ~15 AUC points below Sonnet 4.6.** Diagnosis: score compression. Sonnet 5.5 predictions max at 3.5; human scores reach 5.0. 88 false negatives vs 6 false positives on the 100-joke measurement set. Effort level makes no meaningful difference (0.696 vs 0.699) — switching to `effort: low` helps the worst false negatives but creates equivalent new errors elsewhere, netting to zero on the full measurement set.
 
 The rubric was developed across 11 prompt-engineering rounds with Sonnet 4.6 as the judge, so it is implicitly calibrated to 4.6's reasoning style. We also tested adding scored calibration examples (see `judge/kshot_examples_calibrated.md`) to anchor the high end of the scale; that variant raised 5.5-low to 0.742 but dropped the 4.6 reference to 0.820, trading headroom on 5.5 for degraded self-consistency on 4.6.
 
